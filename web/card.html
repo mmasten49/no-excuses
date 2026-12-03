@@ -50,7 +50,7 @@
 </head>
 <body>
 <div class="wrap" id="root">
-  <a class="brand" href="./">No Excuses<i>.</i></a>
+  <a class="brand" href="./index.html">No Excuses<i>.</i></a>
   <noscript><p>This report card needs JavaScript to show.</p></noscript>
 </div>
 <script src="../app/logic.js"></script>
@@ -68,7 +68,7 @@
     var e = el('div', 'err');
     e.appendChild(el('h1', '', 'This link is incomplete.'));
     e.appendChild(el('p', 'sub', 'The report card couldn\'t be read. Ask the sender to tap Send again.'));
-    var a = el('a', 'cta', 'What is No Excuses?'); a.href = './'; e.appendChild(a);
+    var a = el('a', 'cta', 'What is No Excuses?'); a.href = './index.html'; e.appendChild(a);
     root.appendChild(e);
     return;
   }
@@ -120,8 +120,8 @@
   }
 
   root.appendChild(el('p', 'ask', 'Keep them honest. 👊'));
-  var cta = el('a', 'cta', 'Cut your own habit spending'); cta.href = './'; root.appendChild(cta);
-  var demo = el('a', 'cta2', 'Or try the demo'); demo.href = '../app/?demo=1'; root.appendChild(demo);
+  var cta = el('a', 'cta', 'Cut your own habit spending'); cta.href = './index.html'; root.appendChild(cta);
+  var demo = el('a', 'cta2', 'Or try the demo'); demo.href = '../app/index.html?demo=1'; root.appendChild(demo);
   root.appendChild(el('p', 'fine', 'Numbers are logged by the sender and aren\'t verified by anyone. This page was built from the link itself. Nothing was sent to a server, and no purchase list is included.'));
   document.title = 'No Excuses · ' + label;
 })();

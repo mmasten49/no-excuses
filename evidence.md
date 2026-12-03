@@ -4,24 +4,24 @@
 What I need to show: students who spend on one or two habits every week (food runs, cash purchases) don't know their real total. For the person in problem.md, the estimate is somewhere between $260 and $600 a month ($3,100–7,200 a year), and the width of that range is part of the cost. Tracking only happens in their head, and there is no weekly limit.
 
 ### What research says
-> **Before this goes anywhere:** I have to open every link myself and delete any claim the source doesn't actually back up. The status next to each claim shows what the agent was able to check.
+> **How these were checked:** every link was reopened on Dec 3, 2026, and each claim was compared with the page's own words. The status after each claim says what the page actually backs up. A claim I couldn't confirm is marked, and it isn't used on the website or in the ad.
 
 **How common it is: students who don't track spending**
-- 43% of students surveyed said they don't track their monthly spending. LendEDU, 2016 College Students and Personal Finance Study, 455 students at three East Coast schools. *Agent opened the page and quoted it word for word. The study is old and small.*
+- 43% of students surveyed said they don't track their monthly spending. LendEDU, 2016 College Students and Personal Finance Study, 455 students at three East Coast schools. *Verified Dec 3: the page says "43 percent of students surveyed said that they don't track monthly spending." The study is old and small. This is the one statistic used on the website and in the ad.*
   https://lendedu.com/blog/college-students-and-personal-finance-study
 
 **How common it is: small, repeat treat spending**
-- 62% of Americans buy themselves a small, affordable treat at least once a month. Among people who treat themselves, 52% spend $25 or less per purchase. CNBC/SurveyMonkey, 2026, 2,038 US adults. *Agent checked it from a page summary, not word for word. I need to confirm it.*
+- 62% of Americans buy themselves a small, affordable treat at least once a month. Among people who treat themselves, 52% spend $25 or less per purchase. SurveyMonkey, February 4–6, 2026, 2,038 US adults. *Verified Dec 3: the page says "62% of Americans indulge in small, affordable treats at least once a month" and "52% of those who indulge limit their spending to $25 or less per purchase." Correction: I first labeled this CNBC/SurveyMonkey. It is SurveyMonkey's own study.*
   https://www.surveymonkey.com/curiosity/treatonomics-consumer-spending/
-- Gen Z averages 5.1 takeout meals a month, more than double baby boomers (2.5). FinanceBuzz, September 2026, 2,000 US adults, sponsored by Bank of America. *Agent quoted it word for word.*
+- Gen Z averages 5.1 takeout meals a month, more than double baby boomers (2.5). FinanceBuzz, published September 2026, 2,000 US adults surveyed in August 2026, sponsored by Bank of America. *Verified Dec 3: "On average, Gen Z reported 5.1 takeout meals per month, more than double the Baby Boomers average at 2.5 times per month."*
   https://financebuzz.com/convenience-economy
 
 **What it costs**
-- 18% of millennials say they spend more than $200 a month on impulse purchases. Motley Fool Money survey, February 2026. The sample size isn't stated, and the survey is about millennials, not students. *Agent checked it from a page summary. I need to confirm it.*
+- 18% of millennials say they spend more than $200 a month on impulse purchases. Motley Fool Money survey, article dated February 14, 2026. *Partly verified Dec 3: the article says "Eighteen percent of millennials say they spend more than $200 per month on impulse purchases," but it gives no sample size or survey date. It's about millennials, not students. Treat it as a weak signal.*
   https://www.fool.com/money/credit-cards/articles/this-is-how-much-impulse-spending-is-costing-millennials-every-month
 
 **Why card purchases are easy to overspend on**
-- In an MIT study (Prelec & Simester, 2001), people told they would pay by credit card bid about twice as much for the same tickets as people paying cash. This is the "pain of paying" effect: card payments feel less painful, so people notice them less. *Only seen in search results. The agent did not open it. I need to open it before using it.*
+- In an MIT study (Prelec & Simester, 2001), people told they would pay by credit card bid about twice as much for the same tickets as people paying cash. This is the "pain of paying" effect: card payments feel less painful, so people notice them less. *Not verified. The MIT slides link loads, but its text can't be extracted, and the journal article (Marketing Letters, 2001) is behind a login. This is a well-known study, but I couldn't confirm the "twice as much" figure myself, so it isn't used on the website or in the ad.*
   https://ocw.mit.edu/courses/15-821-listening-to-the-customer-fall-2002/5cc52570803b6e1bbea64585acdce779_redblack20copy.pdf
 
 **Where good evidence wasn't found**
