@@ -1,9 +1,9 @@
 # The solution
 
 ## In one sentence
-**No Excuses** is a phone web app where you name the two habits you want to cut, log each purchase in a few taps, and it shows how many purchases you have left this week before you hit a limit that drops every 4 weeks, until you're spending half.
+**No Excuses** is a phone web app where you name the habits you want to cut (one to five), log each purchase in a few taps, and it shows how many purchases you have left this week before you hit a limit that drops every 4 weeks, until you're spending half.
 
-> **The app is general.** At setup, the user names their two habits and picks an emoji for each (up to 16 characters per name). Matthew's two are **Pizza 🍕** and **Cash 💵**. They're used as the example throughout this file and in the public web page and ad. Everywhere this file says "Pizza" or "Cash," the app shows whatever names the user chose.
+> **The app is general.** At setup, the user names one to five habits and picks an emoji for each (up to 16 characters per name). Matthew's are **Pizza 🍕** and **Cash 💵**. They're used as the example throughout this file and in the public web page and ad. Everywhere this file says "Pizza" or "Cash," the app shows whatever names the user chose.
 
 ## What someone does with it
 1. **Open it the first time.** Pick the Monday that block 1 starts. That's the only setup.
@@ -23,7 +23,7 @@
 - **Saved pill** in the top right corner: "✓ Saved 4:40 PM," showing the time of the last save. It turns red and says "Not saving" if the browser refuses to store data. Tap it to jump to "Your data" on Plan.
 
 ### 1. Setup (first open only)
-- **Step 1, Your two habits:** two name fields ("e.g. Pizza," "e.g. Coffee"), each with a row of 12 emoji to pick from. Below them is an optional **Your why** field, up to 40 characters ("e.g. Spring break fund"). **Next** stays disabled until both habit names are filled in.
+- **Step 1, Pick the habits you want to cut:** one habit card to start, each with a name field ("e.g. Pizza") and a row of 12 emoji (the emoji is guessed from the name until you pick one). **+ Add another habit** adds up to 5 cards, and each extra one can be removed. Below them is an optional **Your why** field, up to 40 characters ("e.g. Spring break fund"). **Next** stays disabled until every habit card has a name.
 - **On step 2, if this week's (already started) Monday is picked,** a red heads-up appears: buys from before today won't be logged, so the starting number may come out low. It recommends starting next Monday instead.
 - **Step 2:** a **‹ Back** link, then a short 3-step explanation of the plan, then a list of 5 Mondays (this week's, plus the next 4). Next Monday is preselected.
 - **Tap a Monday:** selects it.
@@ -49,14 +49,14 @@
   - **If the 10 minutes run out:** it's a win. A "You held off · +$21 not spent" confirmation shows, and it's added to the Resisted tile. The win is worth that habit's average buy ($20 until there's history).
   - **If you tap I caved, or log a buy of that habit during the countdown:** it's marked lost, and I caved opens the log sheet with the usual amount filled in.
   - The countdown keeps going if the app is closed. A win is counted the next time the app opens.
-- **"📲 New week" banner (Monday and Tuesday only):** "Send last week's numbers to the person who keeps you honest." **Send** opens the phone's share sheet (Messages, etc.) with the text report. **✕** dismisses it for that week. It appears once per finished week, and not for skipped weeks.
+- **"📲 New week" banner (Monday and Tuesday only):** "Send last week's numbers to the person who keeps you honest." **Send** opens the phone's share sheet (Messages, etc.) with the report card link (see "Report card link" below). If a goal jar is set, the same banner also offers **Move $X** for last week's kept money. **✕** dismisses it for that week. It appears once per finished week, and not for skipped weeks.
 - **Skip line:** "Break week? Skip this week · 1 skip left this block." It's only shown if nothing has been logged yet this week **and** this block's one skip hasn't been used. Below it, in small text: "1 skip left this block" or "Skip used this block."
   - Tap it and a prompt appears: "Skip this week? Nothing gets tracked until Monday 8 AM, and this week won't count toward your block." The options are **Skip** and **Cancel**.
   - After Skip, the cards are replaced with "Skipped week, back Monday 8 AM," the + Pizza and + Cash buttons are hidden, and an **Undo skip** link appears. Undo is available until the week ends.
 
 ### 3. Log Purchase (a sheet that slides up from the bottom)
 - **Shows:** a Pizza / Cash switch, a big dollar amount, **3 quick-amount buttons** (your 3 most-used amounts for that category; until you have history, $15/$20/$25 for pizza and $20/$40/$60 for cash), and a number keypad. The date and time are filled in automatically.
-- **Before saving**, a line under the amount says what happens: "After this: 0 pizza buys left this week" or "This puts you over by $6." If your pay is set, a second line says **"= 1.3 hours of work."**
+- **Before saving**, a line under the amount says what happens: "After this: 0 pizza buys left this week" or "This puts you over by $6." If your pay is set, a second line says **"= 57 min of work"** ($19 at $20 an hour).
 - **Tap Save $19:** saves, closes the sheet, and shows a checkmark confirmation ("Logged $19 · 1 Pizza buy left this week"). The phone vibrates on phones that support it.
 - **Undo bar:** for 6 seconds after saving, a bar above the tabs says "🍕 Pizza · $19 logged" with an **Undo** button. Undo removes that buy, and restores any resist countdown the buy had cancelled.
 - **Tap Cancel or the dark area behind the sheet:** closes it and saves nothing.
@@ -64,7 +64,7 @@
 ### 4. History
 - **Week navigator:** **‹ Back** and **Next ›** buttons on either side of the week title ("This week," "Last week," "Week of Nov 16"), with dates and block below. Swiping left or right also works. You can't go before week 1 or past this week. When you're viewing a past week, a **"Jump to this week"** button appears.
 - **Week summary:** for each category, dollars spent against the limit with a progress bar, and **Under ✓**, **On track**, or **Over by $X**. Skipped weeks say so.
-- **📲 Send this week (the accountability text):** opens the phone's share sheet with a plain-text report for the week being viewed. If the phone can't share, it copies the report instead. The report includes:
+- **📲 Send this week (the accountability text):** opens the phone's share sheet with a short text plus the report card link for the week being viewed. If the phone can't share, it copies them instead. The text includes:
   - the week and block
   - each habit: spent of limit, ✅ or ❌ over by $X
   - times resisted
@@ -101,7 +101,7 @@
 - **The ladder:** blocks 1–6 (more if you're past 6), each with its percentage, its weekly limit for each category, and a status: **NOW**, **DONE**, or a ✓/✗ for each category in finished blocks. It also notes when a block's skip was used.
 - **Starting numbers:** the block-1 total for each category (marked "so far" during block 1), plus your best streak and money kept.
 - **At this pace:** for each habit, the yearly cost based on the last 4 finished, non-skipped weeks × 52, next to "was $X" (your old pace, starting number ÷ 4 × 52) and, if pay is set, the hours of work.
-- **Cost in hours:** a $/hour field. Once it's set, buys, resists and yearly pace also show as work time ("1.3 hours," "20 min"). Leave it blank to turn it off.
+- **Cost in hours:** a $/hour field. Once it's set, buys, resists and yearly pace also show as work time ("57 min," "20 min"). Leave it blank to turn it off.
 - **Your data:**
   - **Saved on this phone:** the last save time.
   - **How many purchases are stored.**
@@ -190,7 +190,7 @@
 - **No reading of screenshots or receipts.** You type the amount, or import a CSV/PDF statement file.
 - **No connection to a bank or card.** No bank login, no syncing. A statement file you choose to open is read on the phone and nothing is uploaded or stored except the buys you choose to add.
 - **No logins or accounts, and no cloud.** Data stays in the phone's browser.
-- **No in-app sharing network.** No friends list, no partner accounts, no leaderboards. Accountability is only the text report you send yourself through the phone's share sheet.
+- **No in-app sharing network.** No friends list, no partner accounts, no leaderboards. Accountability is only the report card link you send yourself through the phone's share sheet.
 - **No more than 5 habits, and never zero.** Renaming doesn't change history or limits. Deleting removes that habit's buys.
 - **No per-habit skips.** A skipped week is skipped for every habit (1 per plan block).
 - **No auto-categorizing beyond statement words.** No AI guessing. A line matches a habit only if it contains one of that habit's words.

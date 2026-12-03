@@ -6,6 +6,8 @@ MGMT 342, Module 4 · Matthew Masten · Fall 2026
 
 No Excuses is a phone web app for one problem I have myself. I spend money on a couple of habits every week (for me, pizza and cash buys) and I never add it up. The app measures what you really spend for four weeks. Then it gives you a weekly limit that drops 10 points every four weeks, hit or miss, until you're spending half.
 
+**Why this fits my career field:** I'm headed toward starting my own business or working with a startup. This project is the founder's loop on a problem I live with: find a real problem, prove other people have it, build the smallest product that fixes it, then sell it with a website and an ad.
+
 **Live site:** https://mmasten49.github.io/no-excuses/web/index.html
 
 ---
@@ -51,7 +53,7 @@ https://mmasten49.github.io/no-excuses/web/index.html. On an iPhone, open the ap
 2. On the Home tab, tap **+ Pizza** and type **19**.
 3. Tap **Save $19**. The Pizza card now says **"Last one this week"**: 1 buy left.
 
-To start a real plan instead, tap **Start for real** in the demo bar, or open `app/index.html` without `?demo=1`.
+To start a real plan instead, tap **Start for real** in the demo bar, or open `app/index.html` without `?demo=1`. The setup preselects **next Monday** on purpose (an honest start), so Home shows a countdown until then. To log right away, pick **this week's Monday** on the setup screen.
 
 ---
 
@@ -125,6 +127,7 @@ I used Claude Code agents to build it. The calls below are the ones that shaped 
 ## Testing (Dec 3, 2026)
 
 - **End-to-end, from this folder and on the live site.** It opens the website, plays the video, opens the demo, logs $19 and confirms "Last one this week." It also checks that the save survives a reload, all four tabs, the logo back to the website, and the report card page and its buttons, at phone width. **28 of 28 checks passed** in both places, with no console errors and no sideways scrolling.
+- **A real setup at laptop width (1280 px),** as a grader would do it. It clicks "Start your plan," names two habits, starts next Monday (Home shows the countdown) or this week (it logs a $6 buy and checks the buy survives a reload). **14 of 14 checks passed,** with no errors.
 - **Video files.** All four decode with no errors: 30.00 s and 12.00 s, with sound. Frames were checked across each cut, and the 12 s loops start and end on the same frame.
 - **Earlier rounds (Nov 12–17):** unit tests for the math, statement import and hostile report card links, plus a crawl that tapped every button on 17 screens and found 0 dead ones.
 

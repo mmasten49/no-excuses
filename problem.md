@@ -11,6 +11,16 @@ Money, and they don't know how much. Rough estimates:
 
 The range is wide because nobody is tracking it. Not knowing the real number is part of the cost.
 
+In time, at $20 an hour, $3,100–7,200 a year is **155–360 hours of work**, or 4 to 9 full-time weeks a year spent paying for two habits.
+
+## Who else has it
+I'm the clearest case, but I'm not the only one. The evidence is in `evidence.md`, and it all points the same way:
+- **2 of my 3 survey respondents match this profile:** buying 3–5 times a week, spending $250–500 a month, and tracking only in their head or not at all. The third buys less than once a week and already tracks it, so the problem fits frequent buyers, not everyone.
+- **43% of college students say they don't track their monthly spending** (LendEDU, 455 students, verified).
+- **Small, repeat buys are normal:** Gen Z averages 5.1 takeout meals a month, double the baby boomers' 2.5 (FinanceBuzz, 2,000 adults, verified). 62% of Americans buy themselves a small treat at least monthly, and about half of those people keep each buy to $25 or less (SurveyMonkey, 2,038 adults, verified).
+
+**The target user:** a college student or young adult who makes the same small buy several times a week (food runs, coffee, vapes, cash) and pays mostly by card. Each buy is too small to notice, and nobody adds them up.
+
 ## How they handle it today
 From memory. They try to keep a running tally in their head. There is no written record, no budget, and no weekly limit.
 
