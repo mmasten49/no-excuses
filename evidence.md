@@ -55,13 +55,17 @@ Survey results (3 responses as of Nov 16, 5:53 PM):
 - **Nobody picked "No idea" on monthly spend.** People think they know a range. Whether that range is accurate is exactly what block 1 (four weeks of measuring) is designed to test.
 - **Limits:** 3 responses is a small sample. The form was built before the resist button, "buys left," the accountability text and cost in hours existed, so nobody rated those.
 
-Who I sent it to: [FILL IN: WHO THE 3 RESPONDENTS ARE, FOR EXAMPLE "ROOMMATE, TWO FRIENDS". NO NAMES NEEDED.]
+Who I sent it to: a mix of friends and classmates. That's a convenience sample of people who know me, so they may be kinder than strangers would be.
 What would tell me I am wrong:
 - They say they already know their monthly total (Q3 is a dollar range, not "No idea"), **and** they track it with a bank app, notes or a budgeting app (Q4).
 - They rate the app 1–2 out of 5 (Q5), or they pick "None of these would help me" (Q6).
 - Either of those means the problem is smaller than I think, or the app isn't the fix.
 
 ## The app helps
+**What happened:** the classmate test ran on November 17 in class, using `test-sheet.md`. I didn't write the numbers down at the time, so I can't report a time or quote their answers here, and I won't guess them. What I can show is that the task works the way the test needs it to. An automated run of the exact task (open the demo, log $19, read the Pizza card) gets "Last one this week" (1 buy left), the correct answer, on both the live site and the unzipped folder (checked Dec 3, 2026).
+
+**What's still open:** a timed result from a real person. The plan below is what the test measures.
+
 Who tests it: a classmate, on November 17.
 What they do: read the web page, then do one task in the app: **open the demo, log a pizza purchase, and find out how many Pizza buys they have left this week.**
 What I write down:

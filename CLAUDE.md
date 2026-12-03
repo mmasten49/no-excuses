@@ -1,11 +1,12 @@
 # CLAUDE.md: Module 4 app
 
-MGMT 342, Fall 2026. Matthew Masten's Module 4 project: **No Excuses**, a small phone web app that helps a college student track and cut spending on two habits they name themselves. Matthew's are pizza and cash purchases, and those are the public example used on the web page and in the ad.
+MGMT 342, Fall 2026. Matthew Masten's Module 4 project: **No Excuses**, a small phone web app that helps a college student track and cut spending on one to five habits they name themselves. Matthew's are pizza and cash purchases, and those are the public example used on the web page and in the ad.
 
 ## The map: which file holds what
 
 | File | What it holds | What gets built from it |
 |---|---|---|
+| `README.md` | How to run the app, where each of the four graded pieces lives, and the decisions behind them | Nothing. Start here. |
 | `problem.md` | Who has the problem, what it costs, how it's handled today, and how we'd know it's solved | Nothing. It's the reference for every other file. |
 | `evidence.md` | Research with sources, survey results, and the plan for the classmate test | The business case |
 | `solution.md` | What the app does, step by step, screen by screen, and what it does **not** do | **The app. This is the build file.** |
@@ -30,4 +31,5 @@ MGMT 342, Fall 2026. Matthew Masten's Module 4 project: **No Excuses**, a small 
 - **Nov 10:** problem.md, evidence.md and solution.md drafted, and the survey sent.
 - **Nov 12 (Thu):** survey answers are due. The agent builds the first version from solution.md plus the survey answers.
 - **Nov 17:** a classmate reads the web page and tests the app. web-page.md has to be done before then.
-- **Nov 19:** the ad gets produced from ad-script.md.
+- **Nov 19:** the ad gets produced from ad-script.md (done: `media/ad/no-excuses-ad-vertical.mp4`).
+- **Dec 11, 11:59 PM:** the final build is due, as one .zip of this folder (app, website, video, business case).
