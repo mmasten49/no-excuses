@@ -1,16 +1,39 @@
 # Ad script
 
 ## Length
-30 seconds.
+30 seconds. There's also a 12-second loop cut for the top of the web page and social posts. Both come in square (1080×1080) and vertical (1080×1920).
 
-## The scenes
+## The idea
+Make one $19 pizza feel real, then show the moment the app stops the next one. The ad turns money into hours of work and a year of habit into a total, then shows the resist button doing its job. It ends with one clear thing to do.
+
+## The scenes (30 s)
+The music is "Need for speed" (Mixkit) at 140 BPM. Every change lands on a beat.
+
 | Seconds | On screen | Voice or text | Sound |
 |---|---|---|---|
-| 0–4 | **The hook.** A dark-red receipt prints down from the top of the frame on an off-white background, one line at a time: "Pizza $18", "Pizza $22", "Cash $40", "Pizza $15"… It keeps printing faster until it runs off the bottom of the frame. | Text: **"Where did $400 go?"** | The beat starts. Each receipt line lands with a soft tick, on the beat. |
-| 4–10 | **The problem moment.** The receipt crumples into a ball and drops into the outline of a head. Inside the head, numbers spin like a slot machine: "$260? $450? $600?" They never stop on one. | Text: **"You're guessing."** then **"Every week."** | The ticks get louder. On the last spin, a record-scratch stop. |
-| 10–20 | **The app solving it.** The head shape morphs into a phone showing the app's Home screen with two cards, Pizza and Cash. A cursor taps **+ Pizza**, types **$19** and taps **Save**. The big red number on the Pizza card drops from **"2 trips left"** to **"1 trip left."** | Text: **"Log it in seconds."** then **"See what's left."** | Music comes back in full. A crisp click on each tap, and a low thud when the number drops. |
-| 20–26 | **The limit drops.** The phone screen pulls back into a simple bar labeled "Weekly limit." The bar shrinks in five steps, one per beat, with labels **90% → 80% → 70% → 60% → 50%**. A small "Missed?" tag pops up next to it and the bar keeps shrinking anyway. | Text: **"Every 4 weeks, it drops."** then **"Hit or miss."** | One heavy drum hit per step. |
-| 26–30 | **The closing line.** The bar collapses into a single red line that underlines the closing text. The app name sits underneath. | Text: **"Half the spending."** Then the app name, **No Excuses**, lands big on the final hit. | The music ends on one hard final hit, then silence. |
+| 0–3.4 | **The hook.** A giant "$19" fills the frame. Below it, "= 57 minutes of work" (at $20 an hour). Then the label changes and the number counts up to $1,976 in red, and the line under it becomes "≈ 99 hours of work." | **"One pizza. $19 = 57 minutes of work."** then **"Twice a week, all year: $1,976 ≈ 99 hours of work."** | The song's drop hits on frame 1. Ticks speed up as the number counts. |
+| 3.4–6.4 | **The problem.** A red slab wipes over the number and turns into a receipt that prints pizza and cash buys, faster and faster. | **"You're not tracking it."** and **"43% of students don't track it."** (source on screen: LendEDU, 2016, 455 college students) | One tick per receipt line, on the beat. |
+| 6.4–11.6 | **The app.** The receipt becomes the phone, which swings in with a 3D tilt. A cursor taps + Pizza, types 19 ("= 57 min of work") and taps Save. The ring fills and "2 Pizza buys left" drops to "Last one this week." | **"Log it in seconds."** then **"1 buy left this week."** | A click on every tap, and a low thud when the number drops. |
+| 11.6–17.6 | **The resist button.** The cursor taps "✋ I want one. Help me wait." and picks Pizza ("~$19 · 57 min of work"). The banner reads "Holding off on Pizza · Remember: Spring break fund." The 10:00 timer runs out (shown sped up). Then "You held off: +$19 not spent on Pizza." | **"Craving one?"** then **"Wait 10 minutes."** then **"…or keep the $19."** (the $19 in green) | A clock tick on every half beat. The song breaks down right under "…or keep the $19." |
+| 17.6–23.6 | **The commitment.** The phone collapses into a "Weekly limit" bar that drops 90 → 80 → 70 → 60 → 50%. A "Missed?" tag pops up and the bar keeps dropping. | **"Your limit drops every 4 weeks."** then **"No repeats. No excuses."** | One heavy hit per step. |
+| 23.6–30 | **The close.** The bar becomes a red underline. The name lands, then the button. A cursor clicks "Start your plan." | **"Half the spending."** **"No Excuses."** Then the button **"Start your plan"**, the URL **mmasten49.github.io/no-excuses**, and **"Free · No account · No bank login."** | A hit when the name lands. The music stops dead on the final click, then silence. |
+
+## The 12-second loop
+| Seconds | On screen | Voice or text |
+|---|---|---|
+| 0–1.7 | "$19," big. | **"One pizza. $19 = 57 minutes of work."** |
+| 1.7–8.1 | A red slab covers the $19 and becomes the phone. The cursor taps "I want one. Help me wait." and the timer runs out. "You held off." | **"Craving one?"** **"Wait 10 minutes."** **"…or keep the $19."** |
+| 8.1–10.7 | The phone collapses into the underline. | **"Half the spending."** **"No Excuses."** **"Free · mmasten49.github.io/no-excuses"** |
+| 10.7–12 | Everything clears and "$19" comes back. The last frame is the first frame. | |
 
 ## Tone
-Fast. A tough-love coach, not a bank: quick cuts on the beat, short punchy text, no jokes and no cheesy moments. Same colors as the web page: off-white background, near-black text, tomato-red accent (#D7392B), Inter font.
+Fast. A tough-love coach, not a bank. Short punchy text, one idea per screen, no jokes and no cheesy moments. The ad is built to work with the sound off: the text carries the whole message. Same colors as the web page: off-white background, near-black text, tomato red (#D7392B) for costs, and green (#1F8A4C) only for money kept. Inter font.
+
+## Honesty rules for this ad
+- **Every number is real or labeled.**
+  - $19 is the example buy.
+  - 57 minutes uses $20 an hour, and the wage is shown on screen.
+  - $1,976 = $19 × 2 a week × 52.
+  - 43% is LendEDU's, cited on screen.
+- **The phone shows sample data, and says so.** The timer is labeled as sped up. It's a personal cooling-off timer, not a deadline.
+- **No testimonials, no "you'll save $X" promise, no fake urgency.** The full list of claims and sources is in `media/ad/CREDITS.md`.

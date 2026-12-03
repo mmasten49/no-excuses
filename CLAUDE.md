@@ -8,7 +8,8 @@ MGMT 342, Fall 2026. Matthew Masten's Module 4 project: **No Excuses**, a small 
 |---|---|---|
 | `README.md` | How to run the app, where each of the four graded pieces lives, and the decisions behind them | Nothing. Start here. |
 | `problem.md` | Who has the problem, what it costs, how it's handled today, and how we'd know it's solved | Nothing. It's the reference for every other file. |
-| `evidence.md` | Research with sources, survey results, and the plan for the classmate test | The business case |
+| `business-case.md` | The business case on one page: problem, proof, market, competition, risks, metrics | Nothing. It sums up problem.md and evidence.md. |
+| `evidence.md` | Research with sources, survey results, my own statement check, behavior science, market, competition, risks | The business case |
 | `solution.md` | What the app does, step by step, screen by screen, and what it does **not** do | **The app. This is the build file.** |
 | `web-page.md` | The copy for the page that explains the app | The web page |
 | `ad-script.md` | A 30–60 second commercial, scene by scene | The ad (Nov 19) |

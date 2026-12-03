@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>No Excuses ad</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=block" rel="stylesheet">
+<style>
+  /* palette = app/index.html :root */
+  :root { --bg:#FAF7F2; --ink:#1A1A1A; --muted:#6B6560; --faint:#A39C94; --line:#ECE6DE; --card:#FFFFFF;
+    --red:#D7392B; --red-dark:#B42A1E; --green:#1F8A4C;
+    --shadow:0 1px 2px rgba(26,26,26,.04), 0 8px 24px rgba(26,26,26,.06); }
+  html, body { margin:0; background:#111; overflow:hidden; }
+  #stage { position:absolute; left:0; top:0; width:1080px; height:1080px; background:var(--bg); overflow:hidden;
+    font-family:Inter, sans-serif; color:var(--ink); transform-origin:0 0; }
+  .num { font-variant-numeric:tabular-nums; }
+
+  /* the one shape that becomes everything: receipt -> ball -> slot -> phone -> bar -> underline */
+  #paper { position:absolute; background:var(--red); }
+  #paper .rl { position:absolute; left:0; right:0; height:64px; display:flex; align-items:center; justify-content:space-between;
+    padding:0 34px; box-sizing:border-box; color:var(--bg); font-size:30px; font-weight:700; letter-spacing:.02em;
+    font-variant-numeric:tabular-nums; }
+  #creases { position:absolute; inset:0; width:100%; height:100%; }
+  #win { position:absolute; overflow:hidden; background:#fff; }
+  #reel { position:absolute; left:0; right:0; top:0; }
+  #reel div { height:118px; display:flex; align-items:center; justify-content:center; font-size:72px; font-weight:900;
+    letter-spacing:-.04em; font-variant-numeric:tabular-nums; }
+
+  /* ---- phone screen: 390 x 844 CSS px, same as the app at iPhone width ---- */
+  #views { position:absolute; left:0; top:0; width:390px; height:844px; overflow:hidden; background:var(--bg); }
+  .hdr { height:50px; display:flex; align-items:center; padding:0 16px; }
+  .brand { font-weight:900; font-size:19px; letter-spacing:-.03em; }
+  .brand i, .tx i { color:var(--red); font-style:normal; }
+  .mainc { padding:4px 16px 0; }
+  .status { display:flex; justify-content:space-between; align-items:flex-end; gap:8px; margin:6px 0 14px; }
+  .lvl { font-size:13px; font-weight:700; color:var(--muted); }
+  .lvl b { display:block; font-size:26px; font-weight:900; letter-spacing:-.03em; color:var(--ink); }
+  .pill { font-size:12px; font-weight:700; padding:6px 10px; border-radius:999px; background:var(--card); border:1px solid var(--line); white-space:nowrap; }
+  .weekbar { height:6px; background:var(--line); border-radius:99px; overflow:hidden; margin-bottom:16px; }
+  .weekbar span { display:block; height:100%; width:45%; background:var(--ink); border-radius:99px; }
+  .card { background:var(--card); border-radius:22px; box-shadow:var(--shadow); padding:18px; margin-bottom:12px; }
+  .cat { display:grid; grid-template-columns:112px 1fr; gap:16px; align-items:center; }
+  .ring { position:relative; width:112px; height:112px; }
+  .ring svg { width:112px; height:112px; transform:rotate(-90deg); }
+  .ring .mid { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+  .ring .mid b { font-size:34px; font-weight:900; letter-spacing:-.04em; line-height:1; }
+  .ring .mid span { font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin-top:3px; }
+  .mask { overflow:hidden; }
+  .cat .label { font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.09em; color:var(--muted); }
+  .cat .head { font-size:22px; font-weight:900; letter-spacing:-.03em; line-height:25px; height:25px; margin:4px 0 6px; white-space:nowrap; }
+  .cat .sub { font-size:14px; color:var(--muted); line-height:18px; height:18px; }
+  .cat .sub b { color:var(--ink); }
+  .chips { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:4px 0 12px; }
+  .chip { background:var(--card); border-radius:18px; box-shadow:var(--shadow); padding:14px; }
+  .chip .k { font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); }
+  .chip .v { font-size:24px; font-weight:900; letter-spacing:-.03em; margin-top:4px; }
+  .chip .v.good { color:var(--green); }
+  .chip .s { font-size:12px; color:var(--muted); margin-top:2px; }
+  .logrow { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:16px 0 6px; }
+  .btn { display:flex; align-items:center; justify-content:center; gap:8px; padding:17px 12px; border-radius:16px; font-size:17px; font-weight:800; }
+  .btn svg { width:20px; height:20px; }
+  .btn-red { background:var(--red); color:#fff; box-shadow:0 6px 18px rgba(215,57,43,.28); }
+  .btn-ghost { background:var(--card); border:1.5px solid var(--line); }
+  .note { text-align:center; font-size:14px; color:var(--muted); }
+  .tabs { position:absolute; left:0; right:0; bottom:0; height:64px; background:#fff; border-top:1px solid var(--line);
+    display:grid; grid-template-columns:repeat(3,1fr); }
+  .tab { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; font-size:11px; font-weight:700; color:var(--faint); }
+  .tab svg { width:24px; height:24px; }
+  .tab.on { color:var(--red); }
+  #scrim { position:absolute; inset:0; background:var(--ink); opacity:0; }
+  #sheet { position:absolute; left:0; right:0; bottom:0; background:var(--bg); border-radius:26px 26px 0 0; padding:10px 16px 18px; }
+  .grab { width:40px; height:5px; border-radius:9px; background:var(--line); margin:0 auto 12px; }
+  .seg { display:grid; grid-template-columns:1fr 1fr; background:var(--line); border-radius:14px; padding:4px; gap:4px; }
+  .seg div { padding:11px; border-radius:10px; font-weight:800; font-size:15px; color:var(--muted); text-align:center; }
+  .seg .on { background:var(--card); color:var(--ink); box-shadow:0 1px 3px rgba(0,0,0,.08); }
+  .amount { font-size:64px; font-weight:900; text-align:center; letter-spacing:-.05em; margin:14px 0 0; line-height:1; font-variant-numeric:tabular-nums; }
+  .amount small { font-size:34px; color:var(--muted); vertical-align:18px; margin-right:2px; }
+  .preview { text-align:center; height:22px; font-weight:700; font-size:14px; color:var(--green); margin:8px 0 12px; }
+  .quick { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:10px; }
+  .quick div { padding:12px 0; border-radius:12px; background:var(--card); border:1.5px solid var(--line); font-weight:800; font-size:16px; text-align:center; }
+  .keypad { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:12px; }
+  .keypad div { padding:15px 0; border-radius:12px; font-size:24px; font-weight:600; text-align:center; line-height:29px; }
+  .keypad svg { width:24px; height:24px; vertical-align:middle; }
+  .actions { display:grid; grid-template-columns:1fr 2fr; gap:10px; }
+  #toast { position:absolute; left:65px; top:300px; width:260px; box-sizing:border-box; background:var(--ink); color:#fff; border-radius:26px;
+    padding:26px 26px 22px; text-align:center; }
+  #toast .check { width:64px; height:64px; border-radius:50%; background:var(--red); margin:0 auto 12px; display:flex; align-items:center; justify-content:center; }
+  #toast b { display:block; font-size:20px; letter-spacing:-.02em; }
+  #toast span { font-size:14px; opacity:.8; }
+
+  #head { position:absolute; left:30px; top:234px; width:552px; height:576px; overflow:visible; }
+  #cursor { position:absolute; left:0; top:0; width:46px; height:56px; transform-origin:0 0; }
+
+  /* headlines: each word rises out of its own mask */
+  .tx { position:absolute; font-weight:800; letter-spacing:-.035em; line-height:1.04; }
+  .tx.heavy { font-weight:900; letter-spacing:-.045em; }
+  .tx .ln { display:table; white-space:nowrap; }
+  .tx.center .ln { margin:0 auto; }
+  .w { display:inline-block; overflow:hidden; vertical-align:top; padding:0 .05em .14em; margin:0 -.05em -.14em; }
+  .w + .w { margin-left:.2em; }
+  .wi { display:inline-block; }
+  .red { color:var(--red); }
+
+  #pct { position:absolute; width:300px; height:110px; overflow:hidden; text-align:right; }
+  #pct div { height:110px; line-height:110px; font-size:96px; font-weight:900; letter-spacing:-.045em; font-variant-numeric:tabular-nums; }
+  #wl { position:absolute; left:120px; top:756px; height:34px; overflow:hidden; }
+  #wl span { display:block; font-size:24px; font-weight:800; letter-spacing:.1em; color:var(--muted); }
+  #tag { position:absolute; top:756px; padding:8px 18px; border-radius:999px; background:var(--ink); color:var(--bg);
+    font-size:26px; font-weight:800; transform-origin:100% 0; white-space:nowrap; }
+</style>
+</head>
+<body>
+<div id="stage"><div id="cam" style="position:absolute;left:0;top:0;width:1080px;height:1080px;transform-origin:540px 560px">
+  <svg id="head" viewBox="0 0 460 480" fill="none">
+    <path id="headPath" pathLength="1" stroke="#1A1A1A" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"
+      vector-effect="non-scaling-stroke"
+      d="M150 470 L150 400 C95 375 55 320 52 245 C48 135 125 50 230 48 C320 46 385 110 392 195 C394 222 400 240 414 262 C420 272 414 280 402 282 L404 312 C405 324 396 330 388 332 C394 342 392 354 384 360 C378 388 356 398 326 394 L306 392 L306 470"/>
+  </svg>
+
+  <div id="paper">
+    <div id="lines"></div>
+    <svg id="creases" viewBox="0 0 150 150" preserveAspectRatio="none">
+      <g stroke="#FAF7F2" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" fill="none" opacity=".55">
+        <polyline points="30,40 62,58 55,92 88,110"/><polyline points="100,28 84,60 116,78"/>
+        <polyline points="40,112 66,96"/><polyline points="112,104 126,86"/>
+      </g>
+    </svg>
+    <div id="win">
+      <div id="reel"></div>
+      <div id="views">
+        <div id="home">
+          <div class="hdr"><div class="brand">No Excuses<i>.</i></div></div>
+          <div class="mainc">
+            <div class="status"><div class="lvl">Block 3 · week 2 of 4<b>80% limit</b></div><span class="pill num">Resets in 3d 15h</span></div>
+            <div class="weekbar"><span></span></div>
+            <div class="card cat" id="cardPizza">
+              <div class="ring"><svg viewBox="0 0 112 112"><circle cx="56" cy="56" r="48" fill="none" stroke="#ECE6DE" stroke-width="11"/>
+                <circle id="ringPizza" cx="56" cy="56" r="48" fill="none" stroke="#D7392B" stroke-width="11" stroke-linecap="round"/></svg>
+                <div class="mid"><b class="mask num" style="height:34px"><div id="rollN"><div>1</div><div>2</div></div></b>
+                  <span class="mask" style="height:13px"><div id="rollU"><div>Buy left</div><div>Buys left</div></div></span></div></div>
+              <div><div class="label">🍕 Pizza</div>
+                <div class="head mask"><div id="rollHead"><div>Last one this week</div><div>2 pizza buys left</div></div></div>
+                <div class="sub mask"><div id="rollSub"><div><b class="num">$19</b> of $57 left</div><div><b class="num">$38</b> of $57 left</div></div></div></div>
+            </div>
+            <div class="card cat">
+              <div class="ring"><svg viewBox="0 0 112 112"><circle cx="56" cy="56" r="48" fill="none" stroke="#ECE6DE" stroke-width="11"/>
+                <circle id="ringCash" cx="56" cy="56" r="48" fill="none" stroke="#D7392B" stroke-width="11" stroke-linecap="round"/></svg>
+                <div class="mid"><b class="num">2</b><span>Buys left</span></div></div>
+              <div><div class="label">💵 Cash</div><div class="head">2 cash buys left</div><div class="sub"><b class="num">$40</b> of $60 left</div></div>
+            </div>
+            <div class="chips">
+              <div class="chip"><div class="k">🔥 Streak</div><div class="v num">5 wks</div><div class="s">under the limit · best 5</div></div>
+              <div class="chip"><div class="k">💰 Money kept</div><div class="v num good">$380.25</div><div class="s">vs. your old pace</div></div>
+            </div>
+            <div class="logrow">
+              <div class="btn btn-red" id="bPizza"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Pizza</div>
+              <div class="btn btn-red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Cash</div>
+            </div>
+            <div class="note">Skip only works before your first log of the week</div>
+          </div>
+          <div class="tabs">
+            <div class="tab on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</div>
+            <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>History</div>
+            <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V6M16 20v-8M22 20H2"/></svg>Plan</div>
+          </div>
+        </div>
+        <div id="scrim"></div>
+        <div id="sheet">
+          <div class="grab"></div>
+          <div class="seg"><div class="on">🍕 Pizza</div><div>💵 Cash</div></div>
+          <div class="amount"><small>$</small><span id="amtN">0</span></div>
+          <div class="preview" id="prev"></div>
+          <div class="quick"><div>$10</div><div>$19</div><div>$20</div></div>
+          <div class="keypad">
+            <div id="k1">1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div>
+            <div>7</div><div>8</div><div id="k9">9</div><div>.</div><div>0</div>
+            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H9M13 6l-6 6 6 6"/></svg></div>
+          </div>
+          <div class="actions"><div class="btn btn-ghost">Cancel</div><div class="btn btn-red" id="bSave">Save</div></div>
+        </div>
+        <div id="toast"><div class="check"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path id="tick" pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+          <b class="num">Logged $19</b><span>1 pizza buy left this week</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="pct"><div id="pctRoll"></div></div>
+  <div id="wl"><span>WEEKLY LIMIT</span></div>
+  <div id="tag">Missed?</div>
+
+  <svg id="cursor" viewBox="0 0 46 56">
+    <path d="M3 3 L3 44 L13.5 34 L21 51 L28.5 47.5 L21 31 L36 31 Z" fill="#1A1A1A" stroke="#fff" stroke-width="3" stroke-linejoin="round"/>
+  </svg>
+</div></div>
+
+<script>
+(function () {
+  // ---------- math ----------
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const p = (t, a, b) => clamp((t - a) / (b - a));
+  const lerp = (a, b, x) => a + (b - a) * x;
+  const eo = x => x >= 1 ? 1 : 1 - Math.pow(2, -10 * x);            // expo out, no overshoot
+  const eio = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+  const ei = x => x * x * x;
+  const eq = x => 1 - (1 - x) * (1 - x);
+  const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const mix = (a, b, x) => { a = hex(a); b = hex(b); return 'rgb(' + a.map((v, i) => Math.round(lerp(v, b[i], x))).join(',') + ')'; };
+  const lr = (A, B, x) => ({ x: lerp(A.x, B.x, x), y: lerp(A.y, B.y, x), w: lerp(A.w, B.w, x), h: lerp(A.h, B.h, x) });
+  const ins = (R, d) => ({ x: R.x + d, y: R.y + d, w: R.w - 2 * d, h: R.h - 2 * d });
+  const $ = id => document.getElementById(id);
+
+  // ---------- the beat grid: "Need for speed" (Mixkit, Arulo) is 140.00 BPM ----------
+  // video 0:00 = track 2.145 s (a beat). The drop lands on beat 23. The video ends on beat 70 = 30.000 s.
+  const BPM = 140, BEAT = 60 / BPM, B = k => k * BEAT;
+  window.BEATS = { BPM, BEAT };
+
+  const C = { bg: '#FAF7F2', ink: '#1A1A1A', line: '#ECE6DE', red: '#D7392B', redDark: '#B42A1E', white: '#FFFFFF' };
+
+  // ---------- layout (stage px) ----------
+  const PHONE = { x: 93, y: 106, w: 414, h: 868 };      // screen inside = 390 x 844
+  const SLOT = { x: 160, y: 421, w: 280, h: 130 };
+  const TRACK = { x: 120, y: 640, w: 840, h: 96 };
+  const ball = (cx, cy, d) => ({ x: cx - d / 2, y: cy - d / 2, w: d, h: d });
+
+  // ---------- key times (all on the grid) ----------
+  const T_CRUMPLE = B(9), T_LAND = B(11), T_SCRATCH = B(22), T_DROP = B(23);
+  const T_TAP_PIZZA = B(27), T_TAP_1 = B(29), T_TAP_9 = B(30), T_TAP_SAVE = B(32), T_NUMBER = B(34);
+  const T_BAR = B(47), STEPS = [B(50), B(52), B(54), B(56), B(58)], T_MISSED = B(55);
+  const T_CLOSE = B(61), T_FINAL = B(65);
+  window.CUES = { T_CRUMPLE, T_LAND, T_SCRATCH, T_DROP, T_TAP_PIZZA, T_TAP_1, T_TAP_9, T_TAP_SAVE, T_NUMBER, STEPS, T_FINAL };
+
+  // ---------- scene 1: receipt prints faster and faster, every line on the grid ----------
+  const ITEMS = [['PIZZA', '$18'], ['PIZZA', '$22'], ['CASH', '$40'], ['PIZZA', '$15'], ['CASH', '$20'], ['PIZZA', '$19'],
+    ['CASH', '$35'], ['PIZZA', '$24'], ['PIZZA', '$17'], ['CASH', '$60'], ['PIZZA', '$21'], ['CASH', '$45'],
+    ['PIZZA', '$16'], ['CASH', '$30'], ['PIZZA', '$23'], ['PIZZA', '$18'], ['CASH', '$25']];
+  // quarters, eighths, sixteenths. Line 1 is already out at frame 0 so the first frame (the thumbnail) isn't empty.
+  const PT = [0, 1, 2, 3, 4, 5, 5.5, 6, 6.5, 7, 7.25, 7.5, 7.75, 8, 8.25, 8.5, 8.75].map(B); PT[0] = -.2;
+  window.CUES.PRINT = PT;
+  const lineEls = ITEMS.map(([a, b]) => {
+    const d = document.createElement('div'); d.className = 'rl';
+    d.innerHTML = '<span>' + a + '</span><span>' + b + '</span>';
+    $('lines').appendChild(d); return d;
+  });
+  function feed(t) {
+    let y = 40;
+    PT.forEach((s, k) => { const gap = (PT[k + 1] || T_CRUMPLE) - s; y += 64 * eo(p(t, s, s + Math.min(.14, gap))); });
+    return y;
+  }
+  const receiptRect = t => ({ x: 120, y: -40, w: 360, h: feed(t) + 40 });
+  const TEETH = (() => {
+    const pts = ['0 0', '100% 0', '100% calc(100% - 12px)'];
+    for (let x = 345, up = false; x > 0; x -= 15, up = !up) pts.push(x + 'px ' + (up ? 'calc(100% - 12px)' : '100%'));
+    pts.push('0 calc(100% - 12px)');
+    return 'polygon(' + pts.join(',') + ')';
+  })();
+
+  // ---------- scene 2: slot reel clacks one number per eighth note ----------
+  const REEL = ['$260?', '$450?', '$600?'];
+  for (let i = 0; i < 40; i++) { const d = document.createElement('div'); d.textContent = REEL[i % 3]; $('reel').appendChild(d); }
+  const REEL_STEPS = []; for (let k = 11.5; k < 22; k += .5) REEL_STEPS.push(B(k));
+  window.CUES.REEL = REEL_STEPS;
+  function reelPos(t) {
+    let s = 0;
+    REEL_STEPS.forEach(st => s += eo(p(t, st, st + .16)));
+    return s + .5 * eq(p(t, T_SCRATCH, T_SCRATCH + .09));  // the scratch: dead stop between two numbers
+  }
+
+  // ---------- headlines ----------
+  const TX = [
+    { id: 't1', text: 'Where did|*$400 go?', x: 560, w: 470, size: 96, a: B(1), b: B(8.75), vc: 540 },
+    { id: 't2', text: "You're|guessing.", x: 590, w: 440, size: 104, a: T_LAND, b: B(16.5), vc: 540 },
+    { id: 't3', text: 'Every|week.', x: 590, w: 440, size: 104, a: B(17), b: B(22.5), vc: 540 },
+    { id: 't4', text: 'Log it|in seconds.', x: 560, w: 480, size: 96, a: B(25), b: B(32.5), vc: 540 },
+    { id: 't5', text: "See what's|left.", x: 630, w: 420, size: 96, a: T_NUMBER, b: B(46.5), vc: 540 },
+    { id: 't6', text: 'Every 4 weeks,|it drops.', x: 120, w: 840, size: 96, a: B(48), b: B(53.5), top: 200 },
+    { id: 't7', text: 'Hit or miss.', x: 120, w: 840, size: 96, a: B(54), b: B(60.5), top: 300 },
+    { id: 't8', text: 'Half the spending.', x: 70, w: 940, size: 116, a: T_CLOSE + .1, b: 99, top: 360, center: true },
+    { id: 't9', text: 'No Excuses<i>.</i>', x: 70, w: 940, size: 184, a: T_FINAL - .2, b: 99, top: 556, center: true, heavy: true, dur: .32, stag: .03 },
+  ];
+  TX.forEach(T => {
+    const el = document.createElement('div'); el.className = 'tx' + (T.center ? ' center' : '') + (T.heavy ? ' heavy' : ''); el.id = T.id;
+    el.style.left = T.x + 'px'; el.style.width = T.w + 'px'; el.style.fontSize = T.size + 'px';
+    el.innerHTML = T.text.split('|').map(line => '<div class="ln">' + line.split(' ').map(w => {
+      const red = w[0] === '*'; if (red) w = w.slice(1);
+      return '<span class="w"><span class="wi' + (red ? ' red' : '') + '">' + w + '</span></span>';
+    }).join('') + '</div>').join('');
+    $('cam').insertBefore(el, $('cursor'));
+    T.el = el; T.ws = [...el.querySelectorAll('.wi')];
+  });
+  function textAt(T, t) {
+    const on = t > T.a - .01 && t < T.b + .6;
+    T.el.style.visibility = on ? 'visible' : 'hidden';
+    if (!on) return;
+    const dur = T.dur || .5, st = T.stag || .06;
+    T.ws.forEach((w, i) => {
+      const inn = eo(p(t, T.a + i * st, T.a + i * st + dur));
+      const out = ei(p(t, T.b + i * .035, T.b + i * .035 + .25));
+      w.style.transform = 'translateY(' + ((1 - inn) * 118 - out * 118).toFixed(2) + '%)';
+    });
+  }
+
+  // ---------- scene 4: limit steps ----------
+  const FRAC = [1, .9, .8, .7, .6, .5];
+  ['', '90%', '80%', '70%', '60%', '50%', ''].forEach(v => { const d = document.createElement('div'); d.textContent = v; $('pctRoll').appendChild(d); });
+  const stepIdx = t => STEPS.reduce((s, st) => s + eo(p(t, st, st + .2)), 0);
+  function fracAt(t) { const s = stepIdx(t), i = Math.floor(s); return lerp(FRAC[i], FRAC[Math.min(5, i + 1)], s - i); }
+
+  // ---------- cursor ----------
+  let CK = [], PRESS = [];
+  function cursorAt(t) {
+    if (!CK.length || t < CK[0][0] || t > CK[CK.length - 1][0]) return null;
+    for (let i = 0; i < CK.length - 1; i++) {
+      const [ta, xa, ya] = CK[i], [tb, xb, yb] = CK[i + 1];
+      if (t <= tb) { const x = eio(p(t, ta, tb)); return { x: lerp(xa, xb, x), y: lerp(ya, yb, x) }; }
+    }
+  }
+  const pressAmt = (t, at) => { const d = t - at; return d < -.07 || d > .13 ? 0 : d < 0 ? eo(p(d, -.07, 0)) : 1 - p(d, 0, .13); };
+
+  const RING_C = 2 * Math.PI * 48;
+  let UNDER = { x: 0, y: 0, w: 10, h: 12 }, TAGW = 140, CARD = { x: 300, y: 333 };
+
+  // ---------- the frame function: everything on screen is a function of t ----------
+  function seek(t) {
+    t = clamp(t, 0, 30);
+    const paper = $('paper'), win = $('win');
+    let R, rad = 0, bg = C.red, W = null, winRad = 14, winBg = C.white, hero = 0, jolt = 0;
+    if (t >= T_SCRATCH && t < T_SCRATCH + .35) jolt = 10 * Math.sin((t - T_SCRATCH) * 70) * (1 - p(t, T_SCRATCH, T_SCRATCH + .35));
+
+    if (t < T_CRUMPLE) {
+      R = receiptRect(t);
+    } else if (t < T_CRUMPLE + .4) {
+      const x = eio(p(t, T_CRUMPLE, T_CRUMPLE + .4));
+      R = lr(receiptRect(T_CRUMPLE), ball(300, 150, 150), x); rad = lerp(0, 75, x);
+    } else if (t < T_LAND) {
+      R = ball(300, lerp(150, 486, ei(p(t, T_CRUMPLE + .4, T_LAND))), 150); rad = 75;
+    } else if (t < T_DROP) {
+      const x = eo(p(t, T_LAND, T_LAND + .3));
+      R = lr(ball(300, 486, 150), SLOT, x); rad = lerp(75, 20, x); W = ins(R, 6);
+    } else if (t < T_BAR) {
+      const x = eio(p(t, T_DROP, T_DROP + .64));
+      R = lr(SLOT, PHONE, x); rad = lerp(20, 64, x); bg = mix(C.red, C.ink, x);
+      W = ins(R, lerp(6, 12, x)); winRad = lerp(14, 52, x); winBg = mix(C.white, C.bg, x);
+      hero = eio(p(t, B(35), B(37.5)));
+    } else if (t < T_CLOSE) {
+      const x = eio(p(t, T_BAR, T_BAR + .64));
+      R = lr(PHONE, TRACK, x); rad = lerp(64, 18, x); bg = mix(C.ink, C.line, x);
+      const fill = { x: TRACK.x, y: TRACK.y, w: TRACK.w * fracAt(t), h: TRACK.h };
+      W = lr(ins(PHONE, 12), fill, x); winRad = lerp(52, 18, x); winBg = mix(C.bg, C.red, eo(p(t, T_BAR, T_BAR + .22)));
+      hero = 1 - eio(p(t, T_BAR, T_BAR + .45));
+    } else {
+      const x = eio(p(t, T_CLOSE, T_CLOSE + .6));
+      R = TRACK; rad = 18; bg = mix(C.line, C.bg, x);
+      const fill = { x: TRACK.x, y: TRACK.y, w: TRACK.w * .5, h: TRACK.h };
+      W = lr(fill, UNDER, x); winRad = lerp(18, 6, x); winBg = C.red;
+    }
+
+    Object.assign(paper.style, {
+      left: (R.x + jolt) + 'px', top: R.y + 'px', width: R.w + 'px', height: R.h + 'px', borderRadius: rad + 'px', background: bg,
+      clipPath: t < T_CRUMPLE ? TEETH : 'none', overflow: t < T_LAND ? 'hidden' : 'visible',
+      // hero push: the Pizza card scales 1.5x and slides to the frame's center line; a slow drift keeps it alive
+      transformOrigin: (CARD.x - R.x) + 'px ' + (CARD.y - R.y) + 'px',
+      transform: 'translate(' + ((298 - CARD.x) * hero).toFixed(2) + 'px,' + ((540 - CARD.y) * hero).toFixed(2) + 'px) scale(' +
+        (1 + .5 * hero + .05 * hero * p(t, B(37.5), T_BAR)).toFixed(4) + ')'
+    });
+
+    // receipt lines: they stay until the paper has crumpled around them (clipped by the shrinking shape)
+    const b = feed(Math.min(t, T_CRUMPLE)), lineOp = 1 - p(t, T_CRUMPLE + .12, T_CRUMPLE + .32);
+    lineEls.forEach((el, k) => {
+      const show = t >= PT[k] && lineOp > 0;
+      el.style.display = show ? 'flex' : 'none';
+      if (show) { el.style.top = (b - 64 - 64 * k) + 'px'; el.style.opacity = lineOp; }
+    });
+    $('creases').style.opacity = t < T_CRUMPLE ? 0 : p(t, T_CRUMPLE + .15, T_CRUMPLE + .4) * (1 - p(t, T_LAND, T_LAND + .12));
+
+    if (W) {
+      Object.assign(win.style, {
+        display: 'block', left: (W.x - R.x) + 'px', top: (W.y - R.y) + 'px', width: W.w + 'px', height: W.h + 'px',
+        borderRadius: winRad + 'px', background: winBg,
+        clipPath: t < T_LAND + .4 ? 'inset(' + (50 * (1 - eo(p(t, T_LAND + .04, T_LAND + .34)))).toFixed(2) + '% round ' + winRad + 'px)' : 'none'
+      });
+    } else win.style.display = 'none';
+
+    // reel
+    const reelOp = t < T_DROP ? 1 : 1 - p(t, T_DROP + .15, T_DROP + .35);
+    $('reel').style.display = reelOp > 0 && W ? 'block' : 'none';
+    $('reel').style.opacity = reelOp;
+    $('reel').style.transform = 'translateY(' + (-reelPos(t) * 118).toFixed(2) + 'px)';
+
+    // phone screen
+    const views = $('views');
+    const vOp = t < T_BAR ? p(t, T_DROP + .4, T_DROP + .64) : 1 - p(t, T_BAR, T_BAR + .12);
+    views.style.display = vOp > 0 && t >= T_DROP ? 'block' : 'none';
+    views.style.opacity = vOp;
+    // the screen is laid out at 390 px; it sits centered in the growing window until the morph lands
+    if (W) views.style.transform = 'translate(' + ((W.w - 390) / 2) + 'px,' + ((W.h - 844) / 2) + 'px)';
+    [...document.querySelectorAll('#home .mainc > *')].forEach((c, i) => {
+      const k = eo(p(t, T_DROP + .45 + i * .045, T_DROP + .9 + i * .045));
+      c.style.transform = 'translateY(' + ((1 - k) * 28).toFixed(2) + 'px)';
+    });
+
+    // log sheet
+    const up = eo(p(t, T_TAP_PIZZA + .02, T_TAP_PIZZA + .38)), down = eio(p(t, T_TAP_SAVE + .04, T_TAP_SAVE + .3));
+    const sh = up * (1 - down);
+    $('sheet').style.transform = 'translateY(' + ((1 - sh) * 102) + '%)';
+    $('sheet').style.display = sh > 0.001 ? 'block' : 'none';
+    $('scrim').style.opacity = (.42 * sh).toFixed(3);
+    $('amtN').textContent = t < T_TAP_1 ? '0' : t < T_TAP_9 ? '1' : '19';
+    $('prev').textContent = t < T_TAP_9 ? '' : 'After this: 1 pizza buy left this week';
+    $('bSave').textContent = t < T_TAP_1 ? 'Save' : t < T_TAP_9 ? 'Save $1' : 'Save $19';
+    $('bSave').style.opacity = t < T_TAP_1 ? .35 : 1;
+    $('bSave').style.boxShadow = t < T_TAP_1 ? 'none' : '';
+
+    // toast (no overshoot)
+    const tIn = eo(p(t, T_TAP_SAVE + .1, T_TAP_SAVE + .36)), tOut = ei(p(t, T_NUMBER - .2, T_NUMBER));
+    const ts = tIn * (1 - tOut);
+    $('toast').style.display = ts > .001 ? 'block' : 'none';
+    $('toast').style.opacity = clamp(ts * 1.6).toFixed(3);
+    $('toast').style.transform = 'scale(' + lerp(.9, 1, ts).toFixed(4) + ')';
+    $('tick').style.strokeDasharray = '1 1';
+    $('tick').style.strokeDashoffset = 1 - eo(p(t, T_TAP_SAVE + .2, T_TAP_SAVE + .5));
+
+    // the drop: ring sweeps 1/3 -> 2/3 used, 2 -> 1 buy left
+    const d = eo(p(t, T_NUMBER, T_NUMBER + .55)), dRoll = eo(p(t, T_NUMBER, T_NUMBER + .3));
+    $('ringPizza').setAttribute('stroke-dasharray', RING_C);
+    $('ringPizza').setAttribute('stroke-dashoffset', RING_C * (1 - lerp(19 / 57, 38 / 57, d)));
+    $('ringCash').setAttribute('stroke-dasharray', RING_C);
+    $('ringCash').setAttribute('stroke-dashoffset', RING_C * (1 - 20 / 60));
+    ['rollN', 'rollU', 'rollHead', 'rollSub'].forEach(id => $(id).style.transform = 'translateY(' + (-(1 - dRoll) * 50) + '%)');
+
+    // taps
+    PRESS.forEach(([at, el, from, to]) => {
+      const a = pressAmt(t, at); el.style.background = a > 0 ? mix(from, to, a) : '';
+      el.style.transform = 'scale(' + (1 - .04 * a) + ')';
+    });
+
+    // head
+    const head = $('head'), hp = $('headPath'), hOn = t >= T_CRUMPLE + .05 && t < T_DROP + .5;
+    head.style.display = hOn ? 'block' : 'none';
+    if (hOn) {
+      hp.style.strokeDasharray = '1 1';
+      hp.style.strokeDashoffset = t < T_DROP ? (1 - eio(p(t, T_CRUMPLE + .05, T_LAND - .1))) : -eio(p(t, T_DROP, T_DROP + .45));
+      head.style.transform = 'translateX(' + jolt + 'px)';
+    }
+
+    // limit labels
+    const fillEnd = TRACK.x + TRACK.w * fracAt(t);
+    const pctOn = t >= STEPS[0] - .1 && t < T_CLOSE + .4;
+    $('pct').style.display = pctOn ? 'block' : 'none';
+    $('pct').style.left = (fillEnd - 300) + 'px'; $('pct').style.top = (TRACK.y - 120) + 'px';
+    $('pctRoll').style.transform = 'translateY(' + (-(stepIdx(t) + eo(p(t, T_CLOSE, T_CLOSE + .3))) * 110) + 'px)';
+    const wlIn = eo(p(t, T_BAR + .45, T_BAR + .95)), wlOut = ei(p(t, T_CLOSE, T_CLOSE + .25));
+    $('wl').style.display = t >= T_BAR + .4 && t < T_CLOSE + .3 ? 'block' : 'none';
+    $('wl').firstChild.style.transform = 'translateY(' + ((1 - wlIn) * 110 + wlOut * 110) + '%)';
+    const tg = $('tag'), tagS = eo(p(t, T_MISSED, T_MISSED + .25)) * (1 - ei(p(t, T_CLOSE, T_CLOSE + .2)));
+    tg.style.display = tagS > .001 ? 'block' : 'none';
+    tg.style.left = (fillEnd - TAGW) + 'px';
+    tg.style.opacity = clamp(tagS * 4);
+    tg.style.transform = 'scale(' + lerp(.6, 1, tagS) + ')';
+
+    TX.forEach(T => textAt(T, t));
+
+    // camera: a slow push on the ending so the last two seconds never sit dead still
+    $('cam').style.transform = 'scale(' + (1 + .04 * eio(p(t, T_FINAL, 30))).toFixed(4) + ')';
+
+    const cp = cursorAt(t), cur = $('cursor');
+    cur.style.display = cp ? 'block' : 'none';
+    if (cp) {
+      const pr = PRESS.reduce((m, [at]) => Math.max(m, pressAmt(t, at)), 0);
+      cur.style.transform = 'translate(' + cp.x + 'px,' + cp.y + 'px) scale(' + (1 - .14 * pr) + ')';
+    }
+  }
+
+  // ---------- setup after fonts ----------
+  async function init() {
+    await Promise.all(['900 96px Inter', '800 96px Inter', '700 30px Inter', '600 24px Inter', '400 14px Inter'].map(f => document.fonts.load(f)));
+    await document.fonts.ready;
+    window.__fontsOk = document.fonts.check('900 96px Inter') && document.fonts.check('800 96px Inter');
+
+    TX.forEach(T => {
+      let s = T.size;
+      const fits = () => [...T.el.querySelectorAll('.ln')].every(l => l.getBoundingClientRect().width <= T.w);
+      while (!fits() && s > 40) { s -= 2; T.el.style.fontSize = s + 'px'; }
+      const h = T.el.getBoundingClientRect().height;
+      T.el.style.top = (T.vc ? T.vc - h / 2 : T.top) + 'px';
+    });
+    const ln = $('t8').querySelector('.ln').getBoundingClientRect();
+    UNDER = { x: ln.left, y: ln.bottom + 6, w: ln.width, h: 12 };
+    TAGW = $('tag').getBoundingClientRect().width;
+
+    // cursor targets measured off the real layout (screen origin = phone + 12 px bezel)
+    const SCR = ins(PHONE, 12);
+    const at = el => { const r = el.getBoundingClientRect(), v = $('views').getBoundingClientRect();
+      return [SCR.x + r.left - v.left + r.width * .5, SCR.y + r.top - v.top + r.height * .55]; };
+    seek(T_TAP_PIZZA - .3); const bp = at($('bPizza'));
+    { const r = $('cardPizza').getBoundingClientRect(), v = $('views').getBoundingClientRect();
+      CARD = { x: SCR.x + r.left - v.left + r.width / 2, y: SCR.y + r.top - v.top + r.height / 2 }; }
+    seek(T_TAP_1 - .1); const k1 = at($('k1')), k9 = at($('k9')), sv = at($('bSave'));
+    CK = [[B(25), 770, 1130], [T_TAP_PIZZA - .12, ...bp], [T_TAP_PIZZA + .25, ...bp], [T_TAP_1 - .1, ...k1], [T_TAP_1 + .1, ...k1],
+      [T_TAP_9 - .08, ...k9], [T_TAP_9 + .1, ...k9], [T_TAP_SAVE - .1, ...sv], [T_TAP_SAVE + .25, ...sv], [B(35.5), 760, 1140]];
+    PRESS = [[T_TAP_PIZZA, $('bPizza'), C.red, C.redDark], [T_TAP_1, $('k1'), C.bg, C.line], [T_TAP_9, $('k9'), C.bg, C.line],
+      [T_TAP_SAVE, $('bSave'), C.red, C.redDark]];
+    seek(0);
+  }
+
+  window.seek = seek;
+  window.__ready = false;
+  init().then(() => {
+    window.__ready = true;
+    const q = new URLSearchParams(location.search);
+    if (q.has('render')) return;
+    const fit = () => { const s = Math.min(innerWidth, innerHeight) / 1080;
+      $('stage').style.transform = 'translate(' + (innerWidth - 1080 * s) / 2 + 'px,' + (innerHeight - 1080 * s) / 2 + 'px) scale(' + s + ')'; };
+    fit(); addEventListener('resize', fit);
+    if (q.has('t')) return seek(parseFloat(q.get('t')));
+    // preview: click to play with the mixed soundtrack (if it has been built)
+    const audio = new Audio('audio/ad-mix.wav');
+    let t0 = null;
+    addEventListener('click', () => { t0 = performance.now(); audio.currentTime = 0; audio.play().catch(() => {}); });
+    (function loop(now) { seek(t0 === null ? 0 : Math.min(30, (now - t0) / 1000)); requestAnimationFrame(loop); })(performance.now());
+  });
+})();
+</script>
+</body>
+</html>

@@ -13,13 +13,15 @@ The range is wide because nobody is tracking it. Not knowing the real number is 
 
 In time, at $20 an hour, $3,100–7,200 a year is **155–360 hours of work**, or 4 to 9 full-time weeks a year spent paying for two habits.
 
-## Who else has it
-I'm the clearest case, but I'm not the only one. The evidence is in `evidence.md`, and it all points the same way:
-- **2 of my 3 survey respondents match this profile:** buying 3–5 times a week, spending $250–500 a month, and tracking only in their head or not at all. The third buys less than once a week and already tracks it, so the problem fits frequent buyers, not everyone.
-- **43% of college students say they don't track their monthly spending** (LendEDU, 455 students, verified).
-- **Small, repeat buys are normal:** Gen Z averages 5.1 takeout meals a month, double the baby boomers' 2.5 (FinanceBuzz, 2,000 adults, verified). 62% of Americans buy themselves a small treat at least monthly, and about half of those people keep each buy to $25 or less (SurveyMonkey, 2,038 adults, verified).
+**Checked against a real card statement (Dec 3):** in one month (Oct 12 – Nov 11), pizza came to **16–18 charges and $262–272**, about **4 trips a week** at $15–16 each. Trips ran at the top of the guess or above it, and price ran at the bottom. With the measured pizza plus the cash guess, the real cost is about **$410–420 a month, around $5,000 a year, or about 250 hours of work.** The details are in evidence.md, under "What my own card statement says."
 
-**The target user:** a college student or young adult who makes the same small buy several times a week (food runs, coffee, vapes, cash) and pays mostly by card. Each buy is too small to notice, and nobody adds them up.
+## Who else has it
+This student is the clearest case. The evidence that others share the problem is thinner, and it's in `evidence.md`:
+- **2 of 3 survey respondents match on frequency, spending and tracking:** buying 3–5 times a week, spending $250–500 a month, and tracking only in their head or not at all. The third buys less than once a week and already tracks it, so the problem fits frequent buyers, not everyone.
+- **43% of college students say they don't track their monthly spending** (LendEDU, 2016, 455 students at three East Coast schools).
+- **Small food and treat buys are common, though less often than this student's:** Gen Z averages 5.1 takeout meals a **month**, double the baby boomers' 2.5 (FinanceBuzz, 2,000 adults). 62% of Americans buy themselves a small treat at least monthly, and about half of them keep each buy to $25 or less (SurveyMonkey, 2,038 adults). Several times a **week**, like this student, is the heavy end of that.
+
+**The target user:** a college student or young adult who makes the same small buy several times a week (food runs like pizza, or cash buys) and pays mostly by card. Each buy is too small to notice, and nobody adds them up.
 
 ## How they handle it today
 From memory. They try to keep a running tally in their head. There is no written record, no budget, and no weekly limit.
@@ -46,6 +48,6 @@ Every purchase is made in person. They don't use delivery apps or buy online, so
    - Example: block-1 pizza total of $240 → $60 a week. Block 2 at 90% = a $54 weekly limit.
 4. **Solved = spending is at or below 50% of the starting number in block 6** (counted weeks 21–24), checked block by block.
    - Break weeks like Thanksgiving or Christmas can be skipped. They don't count, and the block runs one week longer.
-5. **Ideal end state:** 1–2 pizza trips a week, and about $25 a week on cash purchases.
+5. **Ideal end state:** 1–2 pizza trips a week, and about $17 a week on cash purchases (half of today's roughly $150 a month).
 
 If a block misses its target, the app says so, but the schedule doesn't slow down. Missing a target is a signal to try harder, not a reason to ease off.

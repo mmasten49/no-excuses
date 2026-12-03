@@ -1,0 +1,716 @@
+<!doctype html>
+<html lang="en" data-cut="12">
+<head>
+<meta charset="utf-8">
+<title>No Excuses 12s loop v2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=block" rel="stylesheet">
+<style>
+  /* palette = app/index.html :root */
+  :root { --bg:#FAF7F2; --ink:#1A1A1A; --muted:#6B6560; --faint:#A39C94; --line:#ECE6DE; --card:#FFFFFF;
+    --red:#D7392B; --red-dark:#B42A1E; --green:#1F8A4C;
+    --shadow:0 1px 2px rgba(26,26,26,.04), 0 8px 24px rgba(26,26,26,.06); }
+  html, body { margin:0; background:#111; overflow:hidden; }
+  #stage { position:absolute; left:0; top:0; width:1080px; height:1080px; background:var(--bg); overflow:hidden;
+    font-family:Inter, sans-serif; color:var(--ink); transform-origin:0 0; }
+  #cam { position:absolute; left:0; top:0; width:1080px; height:1080px; transform-origin:540px 540px; }
+  #grain { position:absolute; inset:0; width:1080px; height:1080px; mix-blend-mode:multiply; opacity:.05; pointer-events:none; }
+  .num { font-variant-numeric:tabular-nums; }
+
+  /* corner brand mark: brand early and often */
+  #bug { position:absolute; right:84px; top:70px; font-size:30px; font-weight:900; letter-spacing:-.03em; }
+  #bug i, .tx i, .brand i { color:var(--red); font-style:normal; }
+  #fine { position:absolute; right:84px; bottom:44px; font-size:20px; font-weight:600; color:var(--faint); text-align:right; }
+
+  /* the giant number */
+  #big { position:absolute; left:0; width:1080px; text-align:center; }
+  #bigMask { display:inline-block; overflow:hidden; padding:0 .06em .06em; vertical-align:top; }
+  #bigTxt { display:inline-block; font-weight:900; letter-spacing:-.06em; line-height:.92; font-variant-numeric:tabular-nums; }
+
+  /* the one shape: number slab -> receipt -> phone -> bar -> underline */
+  #paper { position:absolute; background:var(--red); }
+  #paper .rl { position:absolute; left:0; right:0; height:64px; display:flex; align-items:center; justify-content:space-between;
+    padding:0 34px; box-sizing:border-box; color:var(--bg); font-size:30px; font-weight:700; letter-spacing:.02em; font-variant-numeric:tabular-nums; }
+  #win { position:absolute; overflow:hidden; background:var(--bg); }
+
+  /* ---- phone screen: 390 x 844 CSS px, same as the app ---- */
+  #views { position:absolute; left:0; top:0; width:390px; height:844px; overflow:hidden; background:var(--bg); }
+  #home { position:absolute; inset:0; }
+  .hdr { position:relative; z-index:2; height:50px; display:flex; align-items:center; gap:10px; padding:0 16px; background:rgba(250,247,242,.96); }
+  .brand { font-weight:900; font-size:19px; letter-spacing:-.03em; }
+  .about { font-size:12px; font-weight:700; padding:4px 9px; border-radius:999px; border:1px solid var(--line); background:#fff; color:var(--muted); }
+  #scroll { padding:4px 16px 0; }
+  .status { display:flex; justify-content:space-between; align-items:flex-end; gap:8px; margin:6px 0 14px; }
+  .lvl { font-size:13px; font-weight:700; color:var(--muted); }
+  .lvl b { display:block; font-size:26px; font-weight:900; letter-spacing:-.03em; color:var(--ink); }
+  .pill { font-size:12px; font-weight:700; padding:6px 10px; border-radius:999px; background:var(--card); border:1px solid var(--line); white-space:nowrap; }
+  .weekbar { height:6px; background:var(--line); border-radius:99px; overflow:hidden; margin-bottom:16px; }
+  .weekbar span { display:block; height:100%; width:6%; background:var(--ink); border-radius:99px; }
+  #holdWrap { overflow:hidden; height:0; }
+  .banner { display:flex; align-items:center; gap:10px; border-radius:18px; padding:14px 14px 14px 16px; margin-bottom:12px; background:var(--ink); color:#fff; }
+  .banner > div:first-child { flex:1; min-width:0; } .banner b { display:block; font-size:15px; } .banner span { display:block; font-size:13px; color:rgba(255,255,255,.8); }
+  .banner .cd { display:inline; font-size:15px; font-weight:800; color:#fff; font-variant-numeric:tabular-nums; }
+  .banner .why { font-weight:700; color:#fff; margin-top:4px; }
+  .mini { flex:none; padding:9px 13px; border-radius:11px; font-weight:800; font-size:14px; background:rgba(255,255,255,.16); color:#fff; white-space:nowrap; }
+  .card { background:var(--card); border-radius:22px; box-shadow:var(--shadow); padding:18px; margin-bottom:12px; }
+  .cat { display:grid; grid-template-columns:112px 1fr; gap:16px; align-items:center; }
+  .ring { position:relative; width:112px; height:112px; }
+  .ring svg { width:112px; height:112px; transform:rotate(-90deg); }
+  .ring .mid { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; }
+  .ring .mid b { font-size:34px; font-weight:900; letter-spacing:-.04em; line-height:1; }
+  .ring .mid span { font-size:10px; font-weight:800; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin-top:3px; }
+  .mask { overflow:hidden; }
+  .cat .label { font-size:12px; font-weight:800; text-transform:uppercase; letter-spacing:.09em; color:var(--muted); }
+  .cat .head { font-size:22px; font-weight:900; letter-spacing:-.03em; line-height:25px; height:25px; margin:4px 0 6px; white-space:nowrap; }
+  .cat .sub { font-size:14px; color:var(--muted); line-height:18px; height:18px; }
+  .cat .sub b { color:var(--ink); }
+  .chips { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:4px 0 12px; }
+  .chip { background:var(--card); border-radius:18px; box-shadow:var(--shadow); padding:14px; }
+  .chip.wide { margin-bottom:12px; }
+  .chip .k { font-size:11px; font-weight:800; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); }
+  .chip .v { font-size:24px; font-weight:900; letter-spacing:-.03em; margin-top:4px; height:29px; line-height:29px; }
+  .chip .v.good { color:var(--green); }
+  .chip .s { font-size:12px; color:var(--muted); margin-top:2px; height:15px; line-height:15px; }
+  .logrow { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin:16px 0 0; }
+  .btn { display:flex; align-items:center; justify-content:center; gap:8px; padding:17px 12px; border-radius:16px; font-size:17px; font-weight:800; }
+  .btn svg { width:20px; height:20px; }
+  .btn-red { background:var(--red); color:#fff; box-shadow:0 6px 18px rgba(215,57,43,.28); }
+  .btn-ghost { background:var(--card); border:1.5px solid var(--line); }
+  .skiprow { text-align:center; font-size:13px; color:var(--muted); margin-top:12px; }
+  .tabs { position:absolute; left:0; right:0; bottom:0; height:64px; background:#fff; border-top:1px solid var(--line); display:grid; grid-template-columns:repeat(3,1fr); }
+  .tab { display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; font-size:11px; font-weight:700; color:var(--faint); }
+  .tab svg { width:24px; height:24px; } .tab.on { color:var(--red); }
+  #scrim { position:absolute; inset:0; background:var(--ink); opacity:0; }
+  #sheet { position:absolute; left:0; right:0; bottom:0; background:var(--bg); border-radius:26px 26px 0 0; padding:10px 16px 18px; }
+  .grab { width:40px; height:5px; border-radius:9px; background:var(--line); margin:0 auto 12px; }
+  .seg { display:grid; grid-template-columns:1fr 1fr; background:var(--line); border-radius:14px; padding:4px; gap:4px; }
+  .seg div { padding:11px; border-radius:10px; font-weight:800; font-size:15px; color:var(--muted); text-align:center; }
+  .seg .on { background:var(--card); color:var(--ink); box-shadow:0 1px 3px rgba(0,0,0,.08); }
+  .amount { font-size:64px; font-weight:900; text-align:center; letter-spacing:-.05em; margin:14px 0 0; line-height:1; font-variant-numeric:tabular-nums; }
+  .amount small { font-size:34px; color:var(--muted); vertical-align:18px; margin-right:2px; }
+  .preview { text-align:center; height:20px; font-weight:700; font-size:14px; color:var(--green); margin:8px 0 8px; }
+  .worktime { text-align:center; height:18px; font-size:13px; font-weight:700; color:var(--muted); margin:0 0 10px; }
+  .quick { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:10px; }
+  .quick div { padding:12px 0; border-radius:12px; background:var(--card); border:1.5px solid var(--line); font-weight:800; font-size:16px; text-align:center; }
+  .keypad { display:grid; grid-template-columns:repeat(3,1fr); gap:6px; margin-bottom:12px; }
+  .keypad div { padding:13px 0; border-radius:12px; font-size:24px; font-weight:600; text-align:center; line-height:29px; }
+  .keypad svg { width:24px; height:24px; vertical-align:middle; }
+  .actions { display:grid; grid-template-columns:1fr 2fr; gap:10px; }
+  #modal { position:absolute; left:16px; right:16px; bottom:16px; background:var(--bg); border-radius:24px; padding:22px; }
+  #modal h3 { font-size:22px; font-weight:900; letter-spacing:-.03em; margin:0 0 8px; }
+  #modal p { margin:0; font-size:15px; line-height:1.4; color:var(--muted); }
+  .stack { display:grid; gap:10px; margin-top:14px; }
+  .stack .btn { justify-content:flex-start; font-size:16px; padding:15px 14px; }
+  .stack .btn span { color:var(--muted); font-weight:600; }
+  .textbtn { text-align:center; font-size:14px; font-weight:700; text-decoration:underline; padding:6px 0 0; }
+  #toast { position:absolute; left:65px; top:300px; width:260px; box-sizing:border-box; background:var(--ink); color:#fff; border-radius:26px; padding:26px 26px 22px; text-align:center; }
+  #toast .check { width:64px; height:64px; border-radius:50%; background:var(--red); margin:0 auto 12px; display:flex; align-items:center; justify-content:center; }
+  #toast b { display:block; font-size:20px; letter-spacing:-.02em; }
+  #toast span { font-size:14px; opacity:.8; }
+  .cur { position:absolute; left:0; top:0; width:46px; height:56px; transform-origin:0 0; }
+
+  /* headlines: each word rises out of its own mask */
+  .tx { position:absolute; font-weight:800; letter-spacing:-.035em; line-height:1.04; }
+  .tx.heavy { font-weight:900; letter-spacing:-.045em; }
+  .tx.soft { font-weight:700; letter-spacing:-.01em; color:var(--muted); }
+  .tx .ln { display:table; white-space:nowrap; }
+  .tx.center .ln { margin:0 auto; }
+  .w { display:inline-block; overflow:hidden; vertical-align:top; padding:0 .05em .14em; margin:0 -.05em -.14em; }
+  .w + .w { margin-left:.2em; }
+  .wi { display:inline-block; }
+  .red { color:var(--red); } .green { color:var(--green); }
+
+  #pct { position:absolute; width:300px; height:110px; overflow:hidden; text-align:right; }
+  #pct div { height:110px; line-height:110px; font-size:96px; font-weight:900; letter-spacing:-.045em; font-variant-numeric:tabular-nums; }
+  #wl { position:absolute; left:120px; top:756px; height:34px; overflow:hidden; }
+  #wl span { display:block; font-size:24px; font-weight:800; letter-spacing:.1em; color:var(--muted); }
+  #tag { position:absolute; top:756px; padding:8px 18px; border-radius:999px; background:var(--ink); color:var(--bg); font-size:26px; font-weight:800; transform-origin:100% 0; white-space:nowrap; }
+
+  #ctaBtn { position:absolute; left:50%; padding:26px 60px; border-radius:999px; background:var(--red); color:#fff; font-size:44px; font-weight:800;
+    letter-spacing:-.02em; white-space:nowrap; box-shadow:0 10px 30px rgba(215,57,43,.30); }
+</style>
+</head>
+<body>
+<div id="stage">
+<div id="cam">
+  <div id="bug">No Excuses<i>.</i></div>
+  <div id="big"><span id="bigMask"><span id="bigTxt">$19</span></span></div>
+
+  <div id="paper">
+    <div id="lines"></div>
+    <div id="win">
+      <div id="views">
+        <div id="home">
+          <div class="hdr"><div class="brand">No Excuses<i>.</i></div><span class="about">About</span></div>
+          <div id="scroll">
+            <div class="status"><div class="lvl">Block 3 · week 2 of 4<b>80% limit</b></div><span class="pill num">Resets in 6d 15h</span></div>
+            <div class="weekbar"><span></span></div>
+            <div id="holdWrap"><div class="banner" id="hold"><div><b>✋ Holding off on Pizza</b><span>Wait it out. <b class="cd" id="cd">10:00</b> to go</span>
+              <span class="why">Remember: Spring break fund</span></div><div class="mini">I caved</div></div></div>
+            <div class="card cat" id="cardPizza">
+              <div class="ring"><svg viewBox="0 0 112 112"><circle cx="56" cy="56" r="48" fill="none" stroke="#ECE6DE" stroke-width="11"/>
+                <circle id="ringPizza" cx="56" cy="56" r="48" fill="none" stroke="#D7392B" stroke-width="11" stroke-linecap="round"/></svg>
+                <div class="mid"><b class="mask num" style="height:34px"><div id="rollN"><div>1</div><div>2</div></div></b>
+                  <span class="mask" style="height:13px"><div id="rollU"><div>Buy left</div><div>Buys left</div></div></span></div></div>
+              <div><div class="label">🍕 Pizza</div>
+                <div class="head mask"><div id="rollHead"><div>Last one this week</div><div>2 Pizza buys left</div></div></div>
+                <div class="sub mask"><div id="rollSub"><div><b class="num">$19</b> of $57 left</div><div><b class="num">$38</b> of $57 left</div></div></div></div>
+            </div>
+            <div class="card cat">
+              <div class="ring"><svg viewBox="0 0 112 112"><circle cx="56" cy="56" r="48" fill="none" stroke="#ECE6DE" stroke-width="11"/>
+                <circle id="ringCash" cx="56" cy="56" r="48" fill="none" stroke="#D7392B" stroke-width="11" stroke-linecap="round"/></svg>
+                <div class="mid"><b class="num">2</b><span>Buys left</span></div></div>
+              <div><div class="label">💵 Cash</div><div class="head">2 Cash buys left</div><div class="sub"><b class="num">$40</b> of $60 left</div></div>
+            </div>
+            <div class="chips">
+              <div class="chip"><div class="k">🔥 Streak</div><div class="v num">5 wks</div><div class="s">under the limit · best 5</div></div>
+              <div class="chip"><div class="k">💰 Money kept</div><div class="v num good">$380.25</div><div class="s">vs. your old pace</div></div>
+            </div>
+            <div class="chip wide"><div class="k">✋ Resisted this week</div>
+              <div class="v num mask"><div id="rollR"><div>1 time</div><div>0 times</div></div></div>
+              <div class="s mask"><div id="rollRS"><div>$19 you didn't spend</div><div>Tap “I want one” when the urge hits</div></div></div></div>
+            <div class="logrow">
+              <div class="btn btn-red" id="bPizza"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Pizza</div>
+              <div class="btn btn-red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>Cash</div>
+            </div>
+            <div class="btn btn-ghost" id="bResist" style="margin-top:10px">✋ I want one. Help me wait.</div>
+            <div class="skiprow">Skip only works before your first log of the week</div>
+          </div>
+          <div class="tabs">
+            <div class="tab on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Home</div>
+            <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="17" rx="3"/><path d="M3 9h18M8 2v4M16 2v4"/></svg>History</div>
+            <div class="tab"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V6M16 20v-8M22 20H2"/></svg>Plan</div>
+          </div>
+        </div>
+        <div id="scrim"></div>
+        <div id="sheet">
+          <div class="grab"></div>
+          <div class="seg"><div class="on">🍕 Pizza</div><div>💵 Cash</div></div>
+          <div class="amount"><small>$</small><span id="amtN">0</span></div>
+          <div class="preview" id="prev"></div>
+          <div class="worktime" id="work"></div>
+          <div class="quick"><div>$10</div><div>$19</div><div>$20</div></div>
+          <div class="keypad">
+            <div id="k1">1</div><div>2</div><div>3</div><div>4</div><div>5</div><div>6</div>
+            <div>7</div><div>8</div><div id="k9">9</div><div>.</div><div>0</div>
+            <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12H9M13 6l-6 6 6 6"/></svg></div>
+          </div>
+          <div class="actions"><div class="btn btn-ghost">Cancel</div><div class="btn btn-red" id="bSave">Save</div></div>
+        </div>
+        <div id="modal"><h3>Which one?</h3><p>Give it 10 minutes. Most urges pass. Walk away and it counts as a win.</p>
+          <div class="stack"><div class="btn btn-ghost" id="oPizza">🍕 Pizza <span>· ~$19 · 57 min of work</span></div>
+            <div class="btn btn-ghost">💵 Cash <span>· ~$20 · 1 hour of work</span></div><div class="textbtn">Never mind</div></div></div>
+        <div id="toast"><div class="check"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path id="tick" pathLength="1" d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
+          <b id="toastB">Logged $19</b><span id="toastS">1 Pizza buy left this week</span></div>
+        <svg class="cur" id="pcur" viewBox="0 0 46 56"><path d="M3 3 L3 44 L13.5 34 L21 51 L28.5 47.5 L21 31 L36 31 Z" fill="#1A1A1A" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>
+      </div>
+    </div>
+  </div>
+
+  <div id="pct"><div id="pctRoll"></div></div>
+  <div id="wl"><span>WEEKLY LIMIT</span></div>
+  <div id="tag">Missed?</div>
+  <div id="ctaBtn">Start your plan</div>
+  <div id="fine"></div>
+  <svg class="cur" id="scur" viewBox="0 0 46 56"><path d="M3 3 L3 44 L13.5 34 L21 51 L28.5 47.5 L21 31 L36 31 Z" fill="#1A1A1A" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg>
+</div>
+<svg id="grain" viewBox="0 0 1080 1080"><filter id="nz"><feTurbulence id="turb" type="fractalNoise" baseFrequency=".65" numOctaves="3" seed="1" stitchTiles="stitch"/>
+  <feColorMatrix type="saturate" values="0"/></filter><rect width="1080" height="1080" filter="url(#nz)"/></svg>
+</div>
+
+<script>
+(function () {
+  const Q = new URLSearchParams(location.search);
+  const CUT = Number(Q.get('cut') || document.documentElement.dataset.cut || 30);
+  const V = (Q.get('fmt') || document.documentElement.dataset.fmt) === 'v';   // vertical 9:16
+  const H = V ? 1920 : 1080; window.STAGE_H = H;
+  const DUR = CUT === 12 ? 12 : 30;
+
+  // ---------- math + premium easing (Material 3 curves, critically damped spring) ----------
+  const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+  const p = (t, a, b) => clamp((t - a) / (b - a));
+  const lerp = (a, b, x) => a + (b - a) * x;
+  function cubic(p0, p1, p2, p3) {           // 2D cubic bezier as y(x)
+    return x => {
+      let lo = 0, hi = 1, u = x;
+      for (let i = 0; i < 28; i++) { u = (lo + hi) / 2; const bx = (1-u)**3*p0[0] + 3*(1-u)**2*u*p1[0] + 3*(1-u)*u*u*p2[0] + u**3*p3[0]; if (bx < x) lo = u; else hi = u; }
+      return (1-u)**3*p0[1] + 3*(1-u)**2*u*p1[1] + 3*(1-u)*u*u*p2[1] + u**3*p3[1];
+    };
+  }
+  const bez = (a, b, c, d) => { const f = cubic([0, 0], [a, b], [c, d], [1, 1]); return x => x <= 0 ? 0 : x >= 1 ? 1 : f(x); };
+  const DEC = bez(.05, .7, .1, 1);          // M3 emphasized decelerate: things arriving
+  const ACC = bez(.3, 0, .8, .15);          // M3 emphasized accelerate: things leaving
+  const STD = bez(.2, 0, 0, 1);             // M3 standard
+  const emA = cubic([0, 0], [.05, 0], [.133333, .06], [.166666, .4]), emB = cubic([.166666, .4], [.208333, .82], [.25, 1], [1, 1]);
+  const EMP = x => x <= 0 ? 0 : x >= 1 ? 1 : x < .166666 ? emA(x) : emB(x);   // M3 emphasized: slow lift-off, long soft landing
+  const SPR = x => { if (x <= 0) return 0; if (x >= 1) return 1; const w = 8; return (1 - (1 + w * x) * Math.exp(-w * x)) / (1 - 9 * Math.exp(-8)); };
+  const hex = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16));
+  const mix = (a, b, x) => { a = hex(a); b = hex(b); return 'rgb(' + a.map((v, i) => Math.round(lerp(v, b[i], x))).join(',') + ')'; };
+  const lr = (A, B, x) => ({ x: lerp(A.x, B.x, x), y: lerp(A.y, B.y, x), w: lerp(A.w, B.w, x), h: lerp(A.h, B.h, x) });
+  const ins = (R, d) => ({ x: R.x + d, y: R.y + d, w: R.w - 2 * d, h: R.h - 2 * d });
+  const $ = id => document.getElementById(id);
+  const money = n => '$' + Math.round(n).toLocaleString('en-US');
+
+  // ---------- the beat grid: "Need for speed" (Mixkit), 140.00 BPM. Video 0:00 = the song's drop. ----------
+  const BEAT = 60 / 140, B = k => k * BEAT;
+  const C = { bg: '#FAF7F2', ink: '#1A1A1A', line: '#ECE6DE', red: '#D7392B', redDark: '#B42A1E', white: '#FFFFFF', green: '#1F8A4C' };
+  // layout: square puts copy beside the phone; vertical stacks copy above it, inside the Reels/TikTok safe zone
+  const PHONE = V ? { x: 333, y: 560, w: 414, h: 868 } : { x: 93, y: 106, w: 414, h: 868 };
+  const TRACK = V ? { x: 120, y: 1000, w: 840, h: 96 } : { x: 120, y: 640, w: 840, h: 96 };
+  const STRIP = V ? { x: 360, y: -40, w: 360, h: 80 } : { x: 120, y: -40, w: 360, h: 80 };
+  const HERO = V ? { x: 540, y: 930 } : { x: 298, y: 540 };
+
+  // ---------- timeline (beats) ----------
+  const K = CUT === 30 ? {
+    labSwap: B(5), odo: [B(5), B(7.4)], slab: B(8), strip: [B(8.5), B(10)],
+    PT: [10, 11, 11.5, 12, 12.5, 12.75, 13, 13.25, 13.5, 13.75, 14, 14.25].map(B),
+    phoneIn: B(15), tapPizza: B(18), tap1: B(20), tap9: B(21), tapSave: B(22), number: B(24),
+    scrollDown: [B(26), B(27.2)], tapResist: B(28), tapOpt: B(30), countdown: [B(31.5), B(36.5)], heldOff: B(37),
+    bar: B(41), steps: [44, 46, 48, 50, 52].map(B), missed: B(49), close: B(55), name: B(58), cta: B(61), ctaClick: B(65),
+  } : {
+    phoneIn: B(4), scrollDown: null, tapResist: B(7), tapOpt: B(8.5), countdown: [B(9.5), B(13.5)], heldOff: B(14),
+    close: B(19), name: B(21), url: B(22), out: B(25), back: B(25.6),
+  };
+  window.CUES = { CUT, K };
+
+  // ---------- receipt (30 s) ----------
+  const ITEMS = [['PIZZA', '$18'], ['PIZZA', '$22'], ['CASH', '$40'], ['PIZZA', '$15'], ['CASH', '$20'], ['PIZZA', '$19'],
+    ['CASH', '$35'], ['PIZZA', '$24'], ['PIZZA', '$17'], ['CASH', '$60'], ['PIZZA', '$21'], ['CASH', '$45']];
+  const lineEls = (K.PT || []).map((_, k) => {
+    const d = document.createElement('div'); d.className = 'rl';
+    d.innerHTML = '<span>' + ITEMS[k][0] + '</span><span>' + ITEMS[k][1] + '</span>'; $('lines').appendChild(d); return d;
+  });
+  function feed(t) {
+    let y = 40;
+    (K.PT || []).forEach((s, k) => { const gap = (K.PT[k + 1] || K.phoneIn) - s; y += 64 * DEC(p(t, s, s + Math.min(.16, gap))); });
+    return y;
+  }
+  function teeth(D, w) {
+    if (D < .5) return 'none';
+    const pts = ['0 0', '100% 0', '100% calc(100% - ' + D + 'px)'], n = Math.max(2, Math.round(w / 15));
+    for (let i = 1, up = false; i < n; i++, up = !up) pts.push((w - i * w / n).toFixed(1) + 'px ' + (up ? 'calc(100% - ' + D + 'px)' : '100%'));
+    pts.push('0 calc(100% - ' + D + 'px)');
+    return 'polygon(' + pts.join(',') + ')';
+  }
+
+  // ---------- headlines ----------
+  // markers: *red  +green
+  const R = 'x:600,w:420,size:88,vc:540';
+  const TXDEF = CUT === 30 ? [
+    { id: 'lab1', text: 'One pizza.', x: 70, w: 940, size: 76, center: 1, soft: 1, top: 206, a: -9, b: K.labSwap },
+    { id: 'lab2', text: 'Twice a week, all year:', x: 70, w: 940, size: 76, center: 1, soft: 1, top: 206, a: K.labSwap + .1, b: K.slab - .1 },
+    { id: 'sub1', text: '= *57 *minutes of work.', x: 70, w: 940, size: 84, center: 1, top: 736, a: B(2), b: K.labSwap - .1 },
+    { id: 'sub2', text: '≈ *99 *hours of work.', x: 70, w: 940, size: 84, center: 1, top: 736, a: B(6), b: K.slab - .1 },
+    { id: 'qual', text: 'at $20 an hour', x: 70, w: 940, size: 36, center: 1, soft: 1, top: 846, a: B(2.6), b: K.slab - .1 },
+    { id: 'prob', text: "You're not|tracking it.", x: 560, w: 470, size: 92, top: 300, a: B(8.75), b: B(14.4) },
+    { id: 'stat', text: '*43% of students|don\'t track it.', x: 560, w: 470, size: 56, top: 560, a: B(11), b: B(14.4) },
+    { id: 'src', text: 'LendEDU, 2016 · 455 college students', x: 560, w: 470, size: 24, soft: 1, top: 700, a: B(11.5), b: B(14.4) },
+    { id: 'log', text: 'Log it|in seconds.', x: 600, w: 420, size: 88, vc: 540, a: B(17), b: B(23.4) },
+    { id: 'left', text: '*1 *buy *left|this week.', x: 600, w: 420, size: 88, vc: 540, a: K.number, b: B(26.6) },
+    { id: 'crave', text: 'Craving|one?', x: 600, w: 420, size: 104, vc: 540, a: B(27.2), b: B(30.6) },
+    { id: 'wait', text: 'Wait|10 minutes.', x: 600, w: 420, size: 96, vc: 540, a: B(31), b: B(36.6) },
+    { id: 'keep', text: '…or keep|the +$19.', x: 600, w: 420, size: 104, vc: 540, a: K.heldOff, b: B(40.6) },
+    { id: 'drop', text: 'Your limit drops|every 4 weeks.', x: 120, w: 840, size: 88, top: 190, a: B(42), b: B(47.1) },
+    { id: 'norep', text: 'No repeats.|No excuses.', x: 120, w: 840, size: 88, top: 190, a: B(48), b: B(54.6) },
+    { id: 'half', text: 'Half the spending.', x: 70, w: 940, size: 112, center: 1, top: 330, a: K.close + .15, b: 99 },
+    { id: 'name', text: 'No Excuses<i>.</i>', x: 70, w: 940, size: 184, center: 1, heavy: 1, top: 500, a: K.name - .2, b: 99, dur: .34, stag: .03 },
+    { id: 'url', text: 'mmasten49.github.io/no-excuses', x: 70, w: 940, size: 34, center: 1, top: 880, a: K.cta + .3, b: 99 },
+    { id: 'trust', text: 'Free · No account · No bank login', x: 70, w: 940, size: 28, center: 1, soft: 1, top: 936, a: K.cta + .45, b: 99 },
+  ] : [
+    { id: 'lab1', text: 'One pizza.', x: 70, w: 940, size: 76, center: 1, soft: 1, top: 206, a: -9, b: B(4), a2: K.back, },
+    { id: 'sub1', text: '= *57 *minutes of work.', x: 70, w: 940, size: 84, center: 1, top: 736, a: B(1), b: B(3.8) },
+    { id: 'qual', text: 'at $20 an hour', x: 70, w: 940, size: 36, center: 1, soft: 1, top: 846, a: B(1.6), b: B(3.8) },
+    { id: 'crave', text: 'Craving|one?', x: 600, w: 420, size: 104, vc: 540, a: B(6), b: B(8.8) },
+    { id: 'wait', text: 'Wait|10 minutes.', x: 600, w: 420, size: 96, vc: 540, a: B(9.2), b: B(13.6) },
+    { id: 'keep', text: '…or keep|the +$19.', x: 600, w: 420, size: 104, vc: 540, a: K.heldOff, b: B(18.6) },
+    { id: 'half', text: 'Half the spending.', x: 70, w: 940, size: 112, center: 1, top: 330, a: K.close + .15, b: K.out },
+    { id: 'name', text: 'No Excuses<i>.</i>', x: 70, w: 940, size: 184, center: 1, heavy: 1, top: 500, a: K.name - .2, b: K.out + .05, dur: .34, stag: .03 },
+    { id: 'url', text: 'Free · mmasten49.github.io/no-excuses', x: 70, w: 940, size: 34, center: 1, top: 760, a: K.url, b: K.out + .1 },
+  ];
+  if (V) TXDEF.forEach(T => {
+    if (T.vc === 540) Object.assign(T, { x: 70, w: 940, center: 1, vc: 390 });                       // beside-phone copy -> above the phone
+    else if (['lab1', 'lab2', 'sub1', 'sub2', 'qual'].includes(T.id)) T.top += 380;                      // hook block -> centered
+    else if (T.id === 'prob') Object.assign(T, { x: 70, w: 940, center: 1, top: 960 });
+    else if (T.id === 'stat') Object.assign(T, { x: 70, w: 940, center: 1, top: 1200 });
+    else if (T.id === 'src') Object.assign(T, { x: 70, w: 940, center: 1, top: 1350 });
+    else if (['drop', 'norep'].includes(T.id)) T.top = 560;
+    else if (['half', 'name', 'url', 'trust'].includes(T.id)) T.top += 460;
+  });
+  const TX = TXDEF.map(T => {
+    const el = document.createElement('div');
+    el.className = 'tx' + (T.center ? ' center' : '') + (T.heavy ? ' heavy' : '') + (T.soft ? ' soft' : ''); el.id = 'tx-' + T.id;
+    el.style.left = T.x + 'px'; el.style.width = T.w + 'px'; el.style.fontSize = T.size + 'px';
+    el.innerHTML = T.text.split('|').map(line => '<div class="ln">' + line.split(' ').map(w => {
+      const cls = w[0] === '*' ? ' red' : w[0] === '+' ? ' green' : ''; if (cls) w = w.slice(1);
+      return '<span class="w"><span class="wi' + cls + '">' + w + '</span></span>';
+    }).join('') + '</div>').join('');
+    $('cam').insertBefore(el, $('fine'));
+    return Object.assign(T, { el, ws: [...el.querySelectorAll('.wi')] });
+  });
+  const TXI = Object.fromEntries(TX.map(T => [T.id, T]));
+  function textAt(T, t) {
+    const dur = T.dur || .6, st = T.stag || .06;
+    let y = 0;
+    const inn = i => T.a < -1 ? 1 : DEC(p(t, T.a + i * st, T.a + i * st + dur));
+    const out = i => ACC(p(t, T.b + i * .03, T.b + i * .03 + .26));
+    const back = i => T.a2 ? DEC(p(t, T.a2 + i * st, T.a2 + i * st + dur)) : 0;
+    const vis = (T.a < -1 || t > T.a - .01) && (t < T.b + .6 || (T.a2 && t > T.a2 - .01));
+    T.el.style.visibility = vis ? 'visible' : 'hidden';
+    if (!vis) return;
+    T.ws.forEach((w, i) => {
+      let o = out(i), y = (1 - inn(i)) * 118 - o * 118;
+      if (T.a2 && t >= T.a2 - .01) y = (1 - back(i)) * 118;
+      w.style.transform = 'translateY(' + y.toFixed(2) + '%)';
+    });
+  }
+
+  // ---------- giant number ----------
+  function bigAt(t) {
+    const big = $('big'), txt = $('bigTxt');
+    let val = 19, size = 400, color = C.ink, y = 0, vis = true;
+    if (CUT === 30) {
+      const o = DEC(p(t, K.odo[0], K.odo[1]));
+      val = lerp(19, 1976, o); size = lerp(400, 252, o); color = mix(C.ink, C.red, STD(p(t, K.odo[0], K.odo[0] + .25)));
+      vis = t < K.slab + .2;
+    } else {
+      const back = DEC(p(t, K.back + .05, K.back + .75));
+      y = t < K.back ? 0 : (1 - back) * 112;
+      vis = t < K.phoneIn + .3 || t >= K.back;
+    }
+    big.style.display = vis ? 'block' : 'none';
+    if (!vis) return;
+    txt.textContent = money(val);
+    txt.style.fontSize = size + 'px'; txt.style.color = color;
+    // centered on y = 470 regardless of size
+    big.style.top = (BIGC - size * .5) + 'px';
+    txt.style.transform = 'translateY(' + y.toFixed(2) + '%) scale(' + (CUT === 30 ? 1 + .05 * (1 - SPR(p(t, -.05, .7))) : 1) + ')';
+  }
+
+  // ---------- limit ladder (30 s) ----------
+  const FRAC = [1, .9, .8, .7, .6, .5];
+  ['', '90%', '80%', '70%', '60%', '50%', ''].forEach(v => { const d = document.createElement('div'); d.textContent = v; $('pctRoll').appendChild(d); });
+  const stepIdx = t => (K.steps || []).reduce((s, st) => s + DEC(p(t, st, st + .24)), 0);
+  function fracAt(t) { const s = stepIdx(t), i = Math.floor(s); return lerp(FRAC[i], FRAC[Math.min(5, i + 1)], s - i); }
+
+  // ---------- cursors ----------
+  let PK = [], SK = [], PRESS = [];
+  function path(keys, t) {
+    if (!keys.length || t < keys[0][0] || t > keys[keys.length - 1][0]) return null;
+    for (let i = 0; i < keys.length - 1; i++) {
+      const [ta, xa, ya] = keys[i], [tb, xb, yb] = keys[i + 1];
+      if (t <= tb) { const x = EMP(p(t, ta, tb)); return { x: lerp(xa, xb, x), y: lerp(ya, yb, x) }; }
+    }
+  }
+  const pressAmt = (t, at) => { const d = t - at; return d < -.07 || d > .14 ? 0 : d < 0 ? DEC(p(d, -.07, 0)) : 1 - STD(p(d, 0, .14)); };
+  const RING_C = 2 * Math.PI * 48;
+  const BIGC = V ? 900 : 520;
+  let UNDER = { x: 0, y: 0, w: 10, h: 12 }, CARD = { x: 300, y: 333 }, BIGBOX = { x: 0, y: 0, w: 10, h: 10 }, HOLD_H = 120, SCROLL = 0, CTA = { x: 540, y: 700 };
+
+  // ---------- frame function ----------
+  function seek(t) {
+    t = CUT === 12 ? ((t % DUR) + DUR) % DUR : clamp(t, 0, DUR);
+    const paper = $('paper'), win = $('win');
+    let Rr = null, rad = 0, bg = C.red, W = null, winRad = 52, winBg = C.bg, hero = 0, D = 0, winClip = 'none', ry = 0, rx = 0, shadow = 0, shift = 0;
+
+    if (CUT === 30) {
+      if (t < K.slab) Rr = null;
+      else if (t < K.strip[0]) {
+        // the red count gets covered by a red slab that wipes up over it
+        const c = DEC(p(t, K.slab, K.slab + .19));
+        Rr = { x: BIGBOX.x, y: BIGBOX.y + BIGBOX.h * (1 - c), w: BIGBOX.w, h: BIGBOX.h * c }; rad = 8;
+      } else if (t < K.PT[0]) {
+        const x = EMP(p(t, K.strip[0], K.strip[1]));
+        Rr = lr(BIGBOX, STRIP, x); rad = lerp(8, 0, x); D = 12 * p(x, .7, 1);
+      } else if (t < K.phoneIn) {
+        Rr = { x: STRIP.x, y: -40, w: 360, h: feed(t) + 40 }; D = 12;
+      } else if (t < K.bar) {
+        const x = EMP(p(t, K.phoneIn, K.phoneIn + .8));
+        Rr = lr({ x: STRIP.x, y: -40, w: 360, h: feed(K.phoneIn) + 40 }, PHONE, x); rad = lerp(0, 64, x);
+        bg = mix(C.red, C.ink, STD(p(t, K.phoneIn, K.phoneIn + .3))); D = 12 * (1 - p(t, K.phoneIn, K.phoneIn + .12));
+        W = ins(Rr, 12); winRad = lerp(4, 52, x);
+        const o = DEC(p(t, K.phoneIn + .1, K.phoneIn + .55)); if (o < 1) winClip = 'inset(' + (50 * (1 - o)).toFixed(2) + '% round ' + winRad + 'px)';
+        // 3D: swings in facing the copy, settles to a slight angle and keeps drifting
+        ry = lerp(0, 22, STD(p(t, K.phoneIn, K.phoneIn + .3))) * (1 - EMP(p(t, K.phoneIn + .2, K.phoneIn + 1.2))) + 7 - 3 * p(t, K.phoneIn, K.bar);
+        rx = 4 * EMP(p(t, K.phoneIn, K.phoneIn + 1.2));
+        shadow = x;
+        hero = EMP(p(t, K.number + .1, K.number + 1)) * (1 - EMP(p(t, K.scrollDown[0] - .2, K.scrollDown[0] + .5)));
+      } else if (t < K.close) {
+        const x = EMP(p(t, K.bar, K.bar + .7));
+        Rr = lr(PHONE, TRACK, x); rad = lerp(64, 18, x); bg = mix(C.ink, C.line, STD(p(t, K.bar, K.bar + .3)));
+        const fill = { x: TRACK.x, y: TRACK.y, w: TRACK.w * fracAt(t), h: TRACK.h };
+        W = lr(ins(PHONE, 12), fill, x); winRad = lerp(52, 18, x); winBg = mix(C.bg, C.red, STD(p(t, K.bar, K.bar + .22)));
+        ry = 4 * (1 - EMP(p(t, K.bar, K.bar + .6))); rx = 4 * (1 - EMP(p(t, K.bar, K.bar + .6))); shadow = 1 - x;
+      } else {
+        const x = EMP(p(t, K.close, K.close + .7));
+        Rr = TRACK; rad = 18; bg = mix(C.line, C.bg, x);
+        W = lr({ x: TRACK.x, y: TRACK.y, w: TRACK.w * .5, h: TRACK.h }, UNDER, x); winRad = lerp(18, 6, x); winBg = C.red;
+        shift = -150 * EMP(p(t, K.cta, K.cta + .7));
+      }
+    } else {
+      if (t < K.phoneIn) Rr = null;
+      else if (t < K.phoneIn + .3) {
+        const c = DEC(p(t, K.phoneIn, K.phoneIn + .28));
+        Rr = { x: BIGBOX.x, y: BIGBOX.y + BIGBOX.h * (1 - c), w: BIGBOX.w, h: BIGBOX.h * c }; rad = 8;
+      } else if (t < K.close) {
+        const x = EMP(p(t, K.phoneIn + .3, K.phoneIn + 1.1));
+        Rr = lr(BIGBOX, PHONE, x); rad = lerp(8, 64, x); bg = mix(C.red, C.ink, STD(p(t, K.phoneIn + .3, K.phoneIn + .6)));
+        W = ins(Rr, 12); winRad = lerp(4, 52, x);
+        const o = DEC(p(t, K.phoneIn + .3, K.phoneIn + .7)); if (o < 1) winClip = 'inset(' + (50 * (1 - o)).toFixed(2) + '% round ' + winRad + 'px)';
+        ry = lerp(0, 22, STD(p(t, K.phoneIn + .3, K.phoneIn + .6))) * (1 - EMP(p(t, K.phoneIn + .5, K.phoneIn + 1.5))) + 7 - 3 * p(t, K.phoneIn, K.close);
+        rx = 4 * EMP(p(t, K.phoneIn + .3, K.phoneIn + 1.5)); shadow = x;
+      } else if (t < K.out) {
+        const x = EMP(p(t, K.close, K.close + .7));
+        Rr = lr(PHONE, UNDER, x); rad = lerp(64, 6, x); bg = mix(C.ink, C.red, STD(p(t, K.close, K.close + .22)));
+        W = lr(ins(PHONE, 12), UNDER, x); winRad = lerp(52, 6, x); winBg = mix(C.bg, C.red, STD(p(t, K.close, K.close + .22)));
+        ry = 4 * (1 - EMP(p(t, K.close, K.close + .6))); rx = 4 * (1 - EMP(p(t, K.close, K.close + .6))); shadow = 1 - x;
+      } else {
+        // the underline pulls in to its center and is gone before the loop point
+        const x = ACC(p(t, K.out, K.out + .4)), u = { x: UNDER.x + UNDER.w * x / 2, y: UNDER.y, w: UNDER.w * (1 - x), h: UNDER.h };
+        Rr = x < 1 ? u : null; rad = 6;
+      }
+    }
+
+    paper.style.display = Rr ? 'block' : 'none';
+    if (Rr) {
+      const sh = shadow > 0 ? [1, 2, 4, 8, 16, 32].map((o, i) => '0 ' + (o * shadow).toFixed(1) + 'px ' + (o * 1.5 * shadow).toFixed(1) + 'px rgba(72,52,36,' + (i < 5 ? .07 : .1) * shadow + ')').join(',') : 'none';
+      Object.assign(paper.style, {
+        left: Rr.x + 'px', top: (Rr.y + shift) + 'px', width: Rr.w + 'px', height: Rr.h + 'px', borderRadius: rad + 'px', background: bg,
+        clipPath: teeth(D, Rr.w), overflow: D > 0 ? 'hidden' : 'visible', boxShadow: sh,
+        transformOrigin: (CARD.x - Rr.x) + 'px ' + (CARD.y - Rr.y) + 'px',
+        transform: 'perspective(1400px) translate(' + ((HERO.x - CARD.x) * hero).toFixed(2) + 'px,' + ((HERO.y - CARD.y) * hero).toFixed(2) + 'px) scale(' +
+          (1 + (V ? .3 : .45) * hero).toFixed(4) + ') rotateY(' + ry.toFixed(3) + 'deg) rotateX(' + rx.toFixed(3) + 'deg)'
+      });
+    }
+
+    // receipt lines
+    if (CUT === 30) {
+      const b = feed(Math.min(t, K.phoneIn)), lineOp = t < K.phoneIn ? 1 : 1 - p(t, K.phoneIn, K.phoneIn + .2);
+      lineEls.forEach((el, k) => {
+        const show = t >= K.PT[k] && lineOp > 0 && t < K.bar;
+        el.style.display = show ? 'flex' : 'none';
+        if (show) { el.style.top = (b - 64 - 64 * k) + 'px'; el.style.opacity = lineOp; }
+      });
+    }
+
+    if (W && Rr) Object.assign(win.style, { display: 'block', left: (W.x - Rr.x) + 'px', top: (W.y - Rr.y) + 'px', width: W.w + 'px', height: W.h + 'px',
+      borderRadius: winRad + 'px', background: winBg, clipPath: winClip });
+    else win.style.display = 'none';
+
+    phoneUI(t, W);
+    bigAt(t);
+    TX.forEach(T => textAt(T, t));
+    if (CUT === 30) { ['half', 'name'].forEach(id => TXI[id].el.style.transform = 'translateY(' + shift + 'px)'); }
+    ladder(t);
+    ctaAt(t);
+
+    // corner brand mark (hidden while the big wordmark is on screen)
+    const bugOff = CUT === 30 ? t > K.close - .1 : (t > K.close - .1 && t < K.back);
+    $('bug').style.opacity = bugOff ? 0 : 1;
+    // footnote
+    const fine = CUT === 30
+      ? (t >= K.phoneIn + .5 && t < K.bar ? (t >= K.tapResist ? 'Sample data. Timer shown sped up.' : 'Sample data.') : '')
+      : (t >= K.phoneIn + .6 && t < K.close ? 'Sample data. Timer shown sped up.' : '');
+    $('fine').textContent = fine;
+
+    // camera: a slow push under the whole take; the 12 s loop breathes and returns to exactly 1
+    const camS = CUT === 30 ? 1 + .02 * (t / DUR) + .035 * EMP(p(t, K.ctaClick, DUR)) : 1 + .02 * Math.sin(Math.PI * t / DUR);
+    $('cam').style.transform = 'scale(' + camS.toFixed(5) + ')';
+    // film grain, reseeded every other frame
+    $('turb').setAttribute('seed', String(1 + Math.floor(t * 30) % 97));
+  }
+
+  function phoneUI(t, W) {
+    const views = $('views');
+    const on = !!W;
+    const tIn = K.phoneIn + (CUT === 30 ? .35 : .45), tEnd = CUT === 30 ? K.bar : K.close;
+    const vOp = t < tEnd ? p(t, tIn, tIn + .25) : 1 - p(t, tEnd, tEnd + .12);
+    views.style.display = on && vOp > 0 ? 'block' : 'none';
+    if (!on || vOp <= 0) return;
+    views.style.opacity = vOp;
+    views.style.transform = 'translate(' + ((W.w - 390) / 2) + 'px,' + ((W.h - 844) / 2) + 'px)';
+    [...$('scroll').children].forEach((c, i) => {
+      const k = DEC(p(t, tIn + i * .04, tIn + .5 + i * .04));
+      c.style.transform = 'translateY(' + ((1 - k) * 30).toFixed(2) + 'px)';
+    });
+
+    // scroll: down to reach the resist button, back up when the hold banner opens
+    let sc = 0;
+    if (CUT === 30) sc = SCROLL * EMP(p(t, K.scrollDown[0], K.scrollDown[1])) * (1 - EMP(p(t, K.tapOpt + .2, K.tapOpt + .9)));
+    else sc = SCROLL * (1 - EMP(p(t, K.tapOpt + .2, K.tapOpt + .9)));
+    $('scroll').style.transform = 'translateY(' + (-sc).toFixed(2) + 'px)';
+
+    // log sheet (30 s)
+    let sheetUp = 0;
+    if (CUT === 30) sheetUp = DEC(p(t, K.tapPizza + .02, K.tapPizza + .4)) * (1 - EMP(p(t, K.tapSave + .04, K.tapSave + .34)));
+    $('sheet').style.display = sheetUp > .001 ? 'block' : 'none';
+    $('sheet').style.transform = 'translateY(' + ((1 - sheetUp) * 102) + '%)';
+    if (CUT === 30) {
+      $('amtN').textContent = t < K.tap1 ? '0' : t < K.tap9 ? '1' : '19';
+      $('prev').textContent = t < K.tap9 ? '' : 'After this: 1 Pizza buy left this week';
+      $('work').textContent = t < K.tap1 ? '' : t < K.tap9 ? '= 3 min of work' : '= 57 min of work';
+      $('bSave').textContent = t < K.tap1 ? 'Save' : t < K.tap9 ? 'Save $1' : 'Save $19';
+      $('bSave').style.opacity = t < K.tap1 ? .35 : 1;
+    }
+    // resist modal
+    const mUp = DEC(p(t, K.tapResist + .02, K.tapResist + .4)) * (1 - EMP(p(t, K.tapOpt + .04, K.tapOpt + .34)));
+    $('modal').style.display = mUp > .001 ? 'block' : 'none';
+    $('modal').style.transform = 'translateY(' + ((1 - mUp) * 115) + '%)';
+    $('scrim').style.opacity = (.45 * Math.max(sheetUp, mUp)).toFixed(3);
+
+    // hold banner + countdown (a personal cooling-off timer, shown sped up)
+    const open = EMP(p(t, K.tapOpt + .3, K.tapOpt + .9)) * (1 - EMP(p(t, K.heldOff - .05, K.heldOff + .45)));
+    $('holdWrap').style.height = (open * (HOLD_H + 12)).toFixed(2) + 'px';
+    const remain = 600 * (1 - p(t, K.countdown[0], K.countdown[1]));
+    const s = Math.ceil(remain - 1e-6), mm = Math.floor(s / 60), ss = s % 60;
+    $('cd').textContent = mm + ':' + String(ss).padStart(2, '0');
+
+    // toast: "Logged $19" (30 s) or "You held off"
+    const toastAt = (a, b) => DEC(p(t, a + .1, a + .4)) * (1 - ACC(p(t, b - .22, b)));
+    let ts = 0;
+    if (CUT === 30 && t < K.number + .1) { ts = toastAt(K.tapSave, K.number); $('toastB').textContent = 'Logged $19'; $('toastS').textContent = '1 Pizza buy left this week'; }
+    else { ts = toastAt(K.heldOff, K.heldOff + 1.9); $('toastB').textContent = 'You held off'; $('toastS').textContent = '+$19 not spent on Pizza'; }
+    $('toast').style.display = ts > .001 ? 'block' : 'none';
+    $('toast').style.opacity = clamp(ts * 1.6).toFixed(3);
+    $('toast').style.transform = 'scale(' + lerp(.92, 1, ts).toFixed(4) + ')';
+    const tickStart = CUT === 30 && t < K.number + .1 ? K.tapSave : K.heldOff;
+    $('tick').style.strokeDasharray = '1 1';
+    $('tick').style.strokeDashoffset = 1 - DEC(p(t, tickStart + .2, tickStart + .55));
+
+    // ring + rolls
+    const dropT = CUT === 30 ? K.number : 1e9;
+    const d = DEC(p(t, dropT, dropT + .6)), dr = DEC(p(t, dropT, dropT + .32));
+    $('ringPizza').setAttribute('stroke-dasharray', RING_C);
+    $('ringPizza').setAttribute('stroke-dashoffset', RING_C * (1 - lerp(19 / 57, 38 / 57, d)));
+    $('ringCash').setAttribute('stroke-dasharray', RING_C);
+    $('ringCash').setAttribute('stroke-dashoffset', RING_C * (1 - 20 / 60));
+    ['rollN', 'rollU', 'rollHead', 'rollSub'].forEach(id => $(id).style.transform = 'translateY(' + (-(1 - dr) * 50) + '%)');
+    const rr = DEC(p(t, K.heldOff + .1, K.heldOff + .45));
+    ['rollR', 'rollRS'].forEach(id => $(id).style.transform = 'translateY(' + (-(1 - rr) * 50) + '%)');
+
+    // taps
+    PRESS.forEach(([at, el, from, to]) => {
+      const a = pressAmt(t, at); el.style.background = a > 0 ? mix(from, to, a) : '';
+      el.style.transform = 'scale(' + (1 - .035 * a) + ')';
+    });
+    const cp = path(PK, t), cur = $('pcur');
+    cur.style.display = cp ? 'block' : 'none';
+    if (cp) {
+      const pr = PRESS.reduce((m, [at]) => Math.max(m, pressAmt(t, at)), 0);
+      cur.style.transform = 'translate(' + cp.x + 'px,' + cp.y + 'px) scale(' + (1 - .14 * pr) + ')';
+    }
+  }
+
+  function ladder(t) {
+    if (CUT !== 30) { ['pct', 'wl', 'tag'].forEach(id => $(id).style.display = 'none'); return; }
+    const fillEnd = TRACK.x + TRACK.w * fracAt(t);
+    const pctOn = t >= K.steps[0] - .1 && t < K.close + .4;
+    $('pct').style.display = pctOn ? 'block' : 'none';
+    $('pct').style.left = (fillEnd - 300) + 'px'; $('pct').style.top = (TRACK.y - 120) + 'px';
+    $('pctRoll').style.transform = 'translateY(' + (-(stepIdx(t) + DEC(p(t, K.close, K.close + .3))) * 110) + 'px)';
+    const wlIn = DEC(p(t, K.bar + .5, K.bar + 1)), wlOut = ACC(p(t, K.close, K.close + .25));
+    $('wl').style.display = t >= K.bar + .45 && t < K.close + .3 ? 'block' : 'none';
+    $('wl').firstChild.style.transform = 'translateY(' + ((1 - wlIn) * 110 + wlOut * 110) + '%)';
+    const tg = $('tag'), tagS = DEC(p(t, K.missed, K.missed + .3)) * (1 - ACC(p(t, K.close, K.close + .2)));
+    tg.style.display = tagS > .001 ? 'block' : 'none';
+    tg.style.left = (fillEnd - TAGW) + 'px';
+    tg.style.opacity = clamp(tagS * 4);
+    tg.style.transform = 'scale(' + lerp(.7, 1, tagS) + ')';
+  }
+
+  let TAGW = 140;
+  function ctaAt(t) {
+    const btn = $('ctaBtn'), sc = $('scur');
+    if (CUT !== 30) { btn.style.display = 'none'; sc.style.display = 'none'; return; }
+    const a = DEC(p(t, K.cta + .15, K.cta + .75));
+    btn.style.display = a > .001 ? 'block' : 'none';
+    btn.style.top = CTA.y + 'px';
+    const pr = pressAmt(t, K.ctaClick);
+    btn.style.background = pr > 0 ? mix(C.red, C.redDark, pr) : '';
+    btn.style.transform = 'translateX(-50%) translateY(' + ((1 - a) * 40).toFixed(2) + 'px) scale(' + ((.9 + .1 * a) * (1 - .04 * pr)).toFixed(4) + ')';
+    btn.style.opacity = clamp(a * 3).toFixed(3);
+    const cp = path(SK, t);
+    sc.style.display = cp ? 'block' : 'none';
+    if (cp) sc.style.transform = 'translate(' + cp.x + 'px,' + cp.y + 'px) scale(' + (1 - .14 * pr) + ')';
+  }
+
+  // stage size and the few positions that live in CSS
+  (function applyFormat() {
+    ['stage', 'cam'].forEach(id => $(id).style.height = H + 'px');
+    $('cam').style.transformOrigin = '540px ' + (H / 2) + 'px';
+    $('grain').setAttribute('viewBox', '0 0 1080 ' + H); $('grain').style.height = H + 'px'; $('grain').querySelector('rect').setAttribute('height', H);
+    $('wl').style.top = (TRACK.y + 116) + 'px'; $('tag').style.top = (TRACK.y + 116) + 'px';
+    if (V) { $('bug').style.top = '230px'; $('fine').style.bottom = '400px'; }
+  })();
+
+  // ---------- setup after fonts ----------
+  function offsetIn(el, root) { let x = 0, y = 0; while (el && el !== root) { x += el.offsetLeft; y += el.offsetTop; el = el.offsetParent; } return { x, y }; }
+  async function init() {
+    await Promise.all(['900 96px Inter', '800 96px Inter', '700 30px Inter', '600 24px Inter', '400 14px Inter'].map(f => document.fonts.load(f)));
+    await document.fonts.ready;
+    window.__fontsOk = document.fonts.check('900 96px Inter') && document.fonts.check('800 96px Inter');
+
+    TX.forEach(T => {
+      let s = T.size;
+      const fits = () => [...T.el.querySelectorAll('.ln')].every(l => l.getBoundingClientRect().width <= T.w);
+      while (!fits() && s > 20) { s -= 2; T.el.style.fontSize = s + 'px'; }
+      const h = T.el.getBoundingClientRect().height;
+      T.el.style.top = (T.vc ? T.vc - h / 2 : T.top) + 'px';
+    });
+    const ln = TXI.half.el.querySelector('.ln').getBoundingClientRect();
+    UNDER = { x: ln.left, y: ln.bottom + 6, w: ln.width, h: 12 };
+    TAGW = $('tag').getBoundingClientRect().width;
+    CTA = { x: 540, y: V ? 1160 : 700 };
+
+    // the box of the giant number at the moment it turns into the slab
+    // measure the number where it really is at the slab moment, in camera space
+    const mt = CUT === 30 ? K.slab - .02 : K.phoneIn - .02; seek(mt);
+    const camS = CUT === 30 ? 1 + .02 * (mt / DUR) : 1 + .02 * Math.sin(Math.PI * mt / DUR);
+    const bb = $('bigTxt').getBoundingClientRect(), cx = v => 540 + (v - 540) / camS, cy = v => H / 2 + (v - H / 2) / camS;
+    const gx = cx(bb.left), gy = cy(bb.top), gw = bb.width / camS, gh = bb.height / camS;
+    BIGBOX = { x: gx - 24, y: gy - gh * .16, w: gw + 48, h: gh * 1.28 };
+
+    // phone layout measurements (offsets ignore transforms)
+    const views = $('views');
+    $('paper').style.display = 'block'; $('win').style.display = 'block'; views.style.display = 'block';
+    HOLD_H = $('hold').offsetHeight;
+    const rb = offsetIn($('bResist'), $('home'));
+    SCROLL = Math.max(0, rb.y + $('bResist').offsetHeight - (844 - 64 - 18));
+    const c = offsetIn($('cardPizza'), views);
+    CARD = { x: PHONE.x + 12 + c.x + $('cardPizza').offsetWidth / 2, y: PHONE.y + 12 + c.y + $('cardPizza').offsetHeight / 2 };
+    const ctr = (el, root, dy = 0) => { const o = offsetIn(el, root || views); return [o.x + el.offsetWidth * .5, o.y + el.offsetHeight * .55 + dy]; };
+    // sheet / modal sit at the bottom; their offsets are in their final (open) position
+    const bp = ctr($('bPizza'), views), br = ctr($('bResist'), views, -SCROLL);
+    const k1 = ctr($('k1')), k9 = ctr($('k9')), sv = ctr($('bSave')), op = ctr($('oPizza'));
+    if (CUT === 30) {
+      PK = [[B(16.5), 330, 900], [K.tapPizza - .1, ...bp], [K.tapPizza + .25, ...bp], [K.tap1 - .1, ...k1], [K.tap1 + .1, ...k1],
+        [K.tap9 - .08, ...k9], [K.tap9 + .1, ...k9], [K.tapSave - .1, ...sv], [K.tapSave + .3, ...sv], [K.number, 300, 760],
+        [K.scrollDown[1], 300, 760], [K.tapResist - .1, ...br], [K.tapResist + .25, ...br], [K.tapOpt - .1, ...op], [K.tapOpt + .3, ...op], [B(32.5), 330, 900]];
+      PRESS = [[K.tapPizza, $('bPizza'), C.red, C.redDark], [K.tap1, $('k1'), C.bg, C.line], [K.tap9, $('k9'), C.bg, C.line],
+        [K.tapSave, $('bSave'), C.red, C.redDark], [K.tapResist, $('bResist'), C.white, C.line], [K.tapOpt, $('oPizza'), C.white, C.line]];
+      SK = [[K.cta + .5, 900, H + 40], [K.ctaClick - .12, 600, CTA.y + 70], [K.ctaClick + .5, 600, CTA.y + 70]];
+    } else {
+      PK = [[K.phoneIn + 1, 330, 900], [K.tapResist - .1, ...br], [K.tapResist + .25, ...br], [K.tapOpt - .1, ...op], [K.tapOpt + .3, ...op], [B(11), 330, 900]];
+      PRESS = [[K.tapResist, $('bResist'), C.white, C.line], [K.tapOpt, $('oPizza'), C.white, C.line]];
+    }
+    seek(0);
+  }
+
+  window.seek = seek;
+  window.__ready = false;
+  init().then(() => {
+    window.__ready = true;
+    const q = new URLSearchParams(location.search);
+    if (q.has('render')) return;
+    const fit = () => { const s = Math.min(innerWidth / 1080, innerHeight / H);
+      $('stage').style.transform = 'translate(' + (innerWidth - 1080 * s) / 2 + 'px,' + (innerHeight - H * s) / 2 + 'px) scale(' + s + ')'; };
+    fit(); addEventListener('resize', fit);
+    if (q.has('t')) return seek(parseFloat(q.get('t')));
+    const audio = new Audio(CUT === 12 ? 'audio/ad-short-mix.wav' : 'audio/ad-mix.wav'); audio.loop = CUT === 12;
+    let t0 = null;
+    addEventListener('click', () => { t0 = performance.now(); audio.currentTime = 0; audio.play().catch(() => {}); });
+    (function loop(now) { const e = t0 === null ? 0 : (now - t0) / 1000; seek(CUT === 12 ? e % DUR : Math.min(DUR, e)); requestAnimationFrame(loop); })(performance.now());
+  });
+})();
+</script>
+</body>
+</html>

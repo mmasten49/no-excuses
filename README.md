@@ -19,7 +19,7 @@ No Excuses is a phone web app for one problem I have myself. I spend money on a 
 | **Web app** | `app/` | `app/index.html` (add `?demo=1` for sample data) |
 | **Website** | `web/` | `web/index.html`, built from `web-page.md` |
 | **Video** | `media/ad/` | `media/ad/no-excuses-ad-vertical.mp4` (30 s, 1080×1920) |
-| **Business case** | the top folder | `problem.md`, then `evidence.md` |
+| **Business case** | the top folder | `business-case.md` (one page), then `problem.md` and `evidence.md` |
 
 They tell one story. The problem in `problem.md` is the persona on the website and the $19 pizza in the video. The demo opens on the same data the video shows.
 
@@ -94,8 +94,15 @@ The website plays a smaller copy (`web/ad-vertical.mp4`) inside a phone frame.
 
 ## The business case
 
-- **`problem.md`**: who has the problem, what it costs ($260–600 a month, $3,100–7,200 a year), how it's handled today (memory only), and the exact test for "solved."
-- **`evidence.md`**: research with sources and what each one does and doesn't prove, the survey results (3 responses) and what they say, and the classmate test.
+- **`business-case.md`**: the whole case on one page.
+- **`problem.md`**: who has the problem, what it costs (guessed at $260–600 a month; measured at about $410–420 a month, ~$5,000 a year, ~250 hours of work), who else has it, how it's handled today (memory only), and the exact test for "solved."
+- **`evidence.md`**:
+  - research with sources, rechecked Dec 3, and what each one does and doesn't prove
+  - the survey (3 responses)
+  - **my own card statement run through the app** (16–18 pizza charges, $262–272 in 31 days, about 4 trips a week: more often than I guessed, at a lower price)
+  - the behavior science behind each feature, including where it pushes back on the 10-minute wait
+  - the market (19.66M US students) and the competition (YNAB, Monarch, Copilot, Rocket Money)
+  - the risks, how it could make money, and the metrics that would prove it works
 
 Supporting files: `survey-form.md`, `survey-form.gs` (the Google Form), and `test-sheet.md` (the classmate test script).
 
@@ -137,6 +144,7 @@ I used Claude Code agents to build it. The calls below are the ones that shaped 
 module4-app/
 ├── index.html          opens the website
 ├── README.md           this file
+├── business-case.md    business case: one page
 ├── problem.md          business case: the problem
 ├── evidence.md         business case: the evidence
 ├── solution.md         the app spec (the app is built from this)
